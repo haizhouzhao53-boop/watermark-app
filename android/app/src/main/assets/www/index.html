@@ -30,7 +30,7 @@
     /* Top Toolbar */
     .top-bar {
       height: 52px;
-      padding: calc(env(safe-area-inset-top, 0px) + 6px) 14px 6px;
+      padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 6px;
       background: #111;
       display: flex;
       align-items: center;
@@ -38,36 +38,40 @@
       border-bottom: 1px solid #222;
       z-index: 20;
       flex-shrink: 0;
+      gap: 6px;
     }
     .top-btn {
       background: #222;
       border: 1px solid #333;
       color: #eee;
       font-size: 12px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       gap: 4px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .top-btn.active {
-      background: #c83232;
-      border-color: #e04848;
+      background: #D86868;
+      border-color: #E57A7A;
       color: #fff;
       font-weight: 600;
     }
-    .badge-verify {
-      background: rgba(24, 160, 88, 0.18);
-      border: 1px solid rgba(24, 160, 88, 0.45);
-      color: #36d37e;
+    .res-badge-btn {
+      background: #1E293B;
+      border: 1px solid #334155;
+      color: #60A5FA;
       font-size: 12px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-weight: 600;
       display: flex;
       align-items: center;
       gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* Viewfinder Container */
@@ -142,19 +146,7 @@
       color: #111;
     }
 
-    /* ============================================================
-       1:1 EXACT PROPORTION ENTERPRISE WATERMARK CARD
-       Reference Image 2 analysis:
-       - Card width ≈ 27.2% of landscape photo width (approx 228px on 840px wide, or exact 1:1 visual scale)
-       - 3-tier structure:
-         1. Header: #C83E3E red background, left white square logo box with red emblem + "珠光房产", right 2-line bold white title "珠光产业新空间
-（富山5.0）"
-         2. Body: rgba(236, 238, 240, 0.88) light frosted gray background, #1A1A1A crisp dark text:
-            - "拍摄时间：2026.12.07 17:46"
-            - Optional location line if enabled
-            - "备        注：请输入内容…"
-         3. Footer: #BA3434 deep red background, yellow gear/emblem icon + "富山工业城" + white pill badge "团队 专属"
-       ============================================================ */
+    /* 1:1 Calibrated Enterprise Watermark Card */
     .wm-card-anchor {
       position: absolute;
       left: 12px;
@@ -164,7 +156,6 @@
       transition: transform 0.25s ease, top 0.25s ease, left 0.25s ease, bottom 0.25s ease;
       cursor: pointer;
     }
-    /* Landscape Locked Mode inside Portrait Screen */
     .wm-card-anchor.landscape-locked {
       bottom: auto;
       top: 12px;
@@ -174,23 +165,22 @@
     }
 
     .wm-card {
-      width: 216px;
+      width: 204px;
       border-radius: 5px;
       overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.32);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
       font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-    /* Tier 1: Red Header */
     .wm-header {
-      background: linear-gradient(180deg, #D14343 0%, #C23636 100%);
-      padding: 7px 8px;
+      background: #D86868;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       gap: 7px;
     }
     .wm-logo-box {
       width: 34px;
-      height: 34px;
+      height: 36px;
       background: #FFFFFF;
       border-radius: 3px;
       flex-shrink: 0;
@@ -208,7 +198,7 @@
     }
     .wm-title-text {
       color: #FFFFFF;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.28;
       letter-spacing: 0.2px;
@@ -216,14 +206,13 @@
       flex: 1;
     }
 
-    /* Tier 2: Light Gray Info Body */
     .wm-body {
-      background: rgba(235, 237, 239, 0.88);
-      backdrop-filter: blur(3px);
-      padding: 6px 8px;
-      color: #181818;
-      font-size: 10.5px;
-      line-height: 1.48;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(4px);
+      padding: 5px 8px;
+      color: #1A1A1A;
+      font-size: 10px;
+      line-height: 1.46;
       font-weight: 600;
     }
     .wm-row {
@@ -239,19 +228,19 @@
       word-break: break-all;
     }
     .wm-val.placeholder {
-      color: #666;
+      color: #6B7280;
       font-weight: 500;
     }
 
-    /* Tier 3: Deep Red Footer */
     .wm-footer {
-      background: #B93232;
-      padding: 4px 8px;
+      background: #D35E5E;
+      padding: 3.5px 8px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
       color: #FFFFFF;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
     }
     .wm-footer-icon {
@@ -260,13 +249,12 @@
       flex-shrink: 0;
     }
     .wm-team-badge {
-      background: rgba(255, 255, 255, 0.22);
-      border: 0.5px solid rgba(255,255,255,0.45);
+      background: rgba(255, 255, 255, 0.24);
+      border: 0.5px solid rgba(255,255,255,0.5);
       border-radius: 2px;
       padding: 0 3px;
-      font-size: 8.5px;
+      font-size: 8px;
       line-height: 1.3;
-      margin-left: 2px;
     }
 
     /* Bottom-Right Anti-Counterfeit Badge */
@@ -278,7 +266,7 @@
       text-align: right;
       pointer-events: auto;
       cursor: pointer;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.65);
       transition: all 0.25s ease;
     }
     .anti-fake-anchor.landscape-locked {
@@ -295,7 +283,7 @@
       gap: 4px;
       font-size: 13px;
       font-weight: 800;
-      color: rgba(255,255,255,0.92);
+      color: rgba(255,255,255,0.94);
       letter-spacing: 0.5px;
     }
     .af-sub {
@@ -308,10 +296,10 @@
     .af-cam-txt {
       font-size: 10px;
       font-weight: 700;
-      color: rgba(255,255,255,0.88);
+      color: rgba(255,255,255,0.9);
     }
     .af-verify-tag {
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.9);
       color: #1A2433;
       font-size: 9px;
       font-weight: 800;
@@ -321,10 +309,10 @@
     }
     .af-code {
       font-family: "Courier New", monospace;
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 700;
-      color: rgba(255,255,255,0.9);
-      letter-spacing: 0.6px;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 0.4px;
       margin-top: 2px;
     }
 
@@ -440,7 +428,7 @@
       font-size: 14px;
       outline: none;
     }
-    .form-input:focus { border-color: #D14343; }
+    .form-input:focus { border-color: #D86868; }
     .row-flex {
       display: flex;
       gap: 8px;
@@ -458,7 +446,7 @@
     }
     .btn-primary {
       width: 100%;
-      background: #C83636;
+      background: #D86868;
       color: #fff;
       border: none;
       border-radius: 10px;
@@ -467,6 +455,69 @@
       font-weight: 700;
       margin-top: 8px;
       cursor: pointer;
+    }
+
+    /* Resolution Selector Sheet (Matches Reference Image Style) */
+    .res-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      color: #1F2937;
+      border-radius: 16px 16px 0 0;
+      padding: 6px 0 calc(env(safe-area-inset-bottom, 0px) + 10px);
+      overflow: hidden;
+    }
+    .res-sheet-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid #F3F4F6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #6B7280;
+      font-weight: 600;
+    }
+    .res-option {
+      padding: 16px 22px;
+      border-bottom: 1px solid #F3F4F6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .res-option:last-child {
+      border-bottom: none;
+    }
+    .res-option:active {
+      background: #F9FAFB;
+    }
+    .res-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .res-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1F2937;
+    }
+    .res-option.selected .res-name {
+      color: #0284C7;
+    }
+    .res-desc {
+      font-size: 14px;
+      color: #4B5563;
+      font-weight: 500;
+    }
+    .res-check {
+      color: #0284C7;
+      font-size: 22px;
+      font-weight: 700;
+      display: none;
+    }
+    .res-option.selected .res-check {
+      display: block;
     }
 
     /* Preview Result Modal */
@@ -479,6 +530,15 @@
       flex-direction: column;
     }
     .preview-modal.open { display: flex; }
+    .preview-meta-bar {
+      background: #18181B;
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #A1A1AA;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #27272A;
+    }
     .preview-img-wrap {
       flex: 1;
       display: flex;
@@ -525,14 +585,17 @@
   <div class="top-bar">
     <button class="top-btn" id="btnToggleOrientation" title="切换横竖屏锁定">
       <span id="orientIcon">📱</span>
-      <span id="orientLabel">竖屏模式</span>
+      <span id="orientLabel">竖屏</span>
     </button>
 
-    <div class="badge-verify" id="btnRefreshCode" title="点击刷新防伪码">
-      <span>🛡️ 真实可验</span>
-    </div>
+    <!-- Resolution Picker Trigger -->
+    <button class="res-badge-btn" id="btnOpenResolution" onclick="openResolutionModal()" title="切换拍照分辨率">
+      <span>📐</span>
+      <span id="dispResLabel">标清 2560×1920</span>
+      <span style="font-size:10px;">▼</span>
+    </button>
 
-    <div style="display:flex;gap:6px;">
+    <div style="display:flex;gap:5px;">
       <button class="top-btn" id="btnGrid">网格</button>
       <button class="top-btn" id="btnSwitchCam">翻转</button>
     </div>
@@ -550,17 +613,18 @@
       <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
     </div>
 
-    <!-- 1:1 Enterprise Watermark Card -->
+    <!-- 1:1 Calibrated Enterprise Watermark Card -->
     <div class="wm-card-anchor" id="wmAnchor" onclick="openEditModal()">
       <div class="wm-card" id="wmCard">
         <div class="wm-header">
           <div class="wm-logo-box" id="wmLogoBox">
-            <!-- Default SVG Logo matching Zhuguang Real Estate -->
-            <svg viewBox="0 0 64 64" width="30" height="30">
-              <circle cx="32" cy="24" r="14" fill="none" stroke="#C83636" stroke-width="3.2"/>
-              <path d="M23 24 C23 17, 41 17, 41 24 C41 31, 23 31, 23 24 Z" fill="none" stroke="#C83636" stroke-width="2.5"/>
-              <path d="M27 14 L27 34 M32 12 L32 36 M37 14 L37 34" stroke="#C83636" stroke-width="2.2"/>
-              <text x="32" y="54" font-size="11" font-weight="bold" fill="#C83636" text-anchor="middle">珠光房产</text>
+            <svg viewBox="0 0 64 68" width="30" height="32">
+              <rect x="10" y="3" width="44" height="44" rx="4" fill="#D34A4A"/>
+              <ellipse cx="24" cy="25" rx="4.5" ry="13" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
+              <ellipse cx="32" cy="25" rx="4.5" ry="15" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
+              <ellipse cx="40" cy="25" rx="4.5" ry="13" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
+              <path d="M16 25 Q32 20 48 25" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+              <text x="32" y="61" font-size="11.5" font-weight="bold" fill="#4A4A4A" text-anchor="middle" letter-spacing="0.5">世联资管</text>
             </svg>
           </div>
           <div class="wm-title-text" id="dispTitle">珠光产业新空间<br>（富山5.0）</div>
@@ -568,7 +632,7 @@
         <div class="wm-body">
           <div class="wm-row">
             <span class="wm-label">拍摄时间：</span>
-            <span class="wm-val" id="dispTime">2026.12.07 17:46</span>
+            <span class="wm-val" id="dispTime">2026.12.07 23:36</span>
           </div>
           <div class="wm-row" id="dispLocRow" style="display:none;">
             <span class="wm-label">拍摄地点：</span>
@@ -584,7 +648,7 @@
             <path d="M12 2L14.8 5.2L19 4.5L19.8 8.7L23 11.5L20.5 15L21.5 19.2L17.3 20.2L14.5 23.5L11 21.2L7.5 23.5L4.7 20.2L0.5 19.2L1.5 15L-1 11.5L2.2 8.7L3 4.5L7.2 5.2L12 2Z"/>
           </svg>
           <span id="dispFooter">富山工业城</span>
-          <span class="wm-team-badge">团队 专属</span>
+          <span class="wm-team-badge">团队专属</span>
         </div>
       </div>
     </div>
@@ -596,7 +660,7 @@
         <span class="af-cam-txt">相机</span>
         <span class="af-verify-tag">真实可验</span>
       </div>
-      <div class="af-code" id="dispAntiFakeCode">防伪 XMP8GUE59CJE14</div>
+      <div class="af-code" id="dispAntiFakeCode">防伪 U6BUBM3E9HD2H6</div>
     </div>
 
     <!-- Zoom bar -->
@@ -610,7 +674,6 @@
   <!-- Bottom Control Bar -->
   <div class="bottom-panel">
     <div class="shutter-row">
-      <!-- Import from Album -->
       <div class="side-action" onclick="document.getElementById('albumInput').click()">
         <div class="side-icon-box" id="lastThumbBox">
           <span style="font-size:18px;">🖼️</span>
@@ -619,18 +682,50 @@
       </div>
       <input type="file" id="albumInput" accept="image/*" style="display:none;" />
 
-      <!-- Shutter Button -->
       <button class="shutter-btn" id="btnCapture" title="拍照并保存">
         <div class="shutter-inner"></div>
       </button>
 
-      <!-- Edit Watermark -->
       <div class="side-action" onclick="openEditModal()">
         <div class="side-icon-box">
           <span style="font-size:18px;">印</span>
         </div>
         <span>编辑水印</span>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3-Tier Resolution Selection Drawer (Matches Reference Image) -->
+<div class="modal-backdrop" id="resModal" onclick="if(event.target===this) closeResolutionModal()">
+  <div class="res-sheet">
+    <div class="res-sheet-header">
+      <span>选择照片分辨率与文件大小</span>
+      <span style="color:#0284C7;cursor:pointer;" onclick="closeResolutionModal()">取消</span>
+    </div>
+
+    <div class="res-option" id="resOpt-low" onclick="selectResolution('low')">
+      <div class="res-info">
+        <div class="res-name">低清</div>
+        <div class="res-desc">640×480，约100KB</div>
+      </div>
+      <div class="res-check">✓</div>
+    </div>
+
+    <div class="res-option" id="resOpt-medium" onclick="selectResolution('medium')">
+      <div class="res-info">
+        <div class="res-name">普清</div>
+        <div class="res-desc">1600×1200，约400KB</div>
+      </div>
+      <div class="res-check">✓</div>
+    </div>
+
+    <div class="res-option selected" id="resOpt-standard" onclick="selectResolution('standard')">
+      <div class="res-info">
+        <div class="res-name">标清</div>
+        <div class="res-desc">2560×1920，约1MB</div>
+      </div>
+      <div class="res-check">✓</div>
     </div>
   </div>
 </div>
@@ -683,7 +778,7 @@
     </div>
 
     <div class="form-group">
-      <label class="form-label">自定义企业 Logo（可选）</label>
+      <label class="form-label">自定义企业 Logo（可选，默认世联资管）</label>
       <input type="file" class="form-input" id="logoFileInput" accept="image/*" />
     </div>
 
@@ -694,8 +789,12 @@
 <!-- Result Preview & Save Modal -->
 <div class="preview-modal" id="previewModal">
   <div class="top-bar">
-    <span style="font-size:14px;font-weight:700;">成片预览（已添加1:1企业水印与防伪码）</span>
+    <span style="font-size:14px;font-weight:700;">成片预览</span>
     <button class="top-btn" onclick="closePreviewModal()">返回拍摄</button>
+  </div>
+  <div class="preview-meta-bar">
+    <span id="previewResInfo">分辨率：2560×1920</span>
+    <span id="previewSizeInfo">大小：约 980 KB</span>
   </div>
   <div class="preview-img-wrap">
     <img id="resultPreviewImg" alt="水印成片" />
@@ -710,8 +809,39 @@
 <canvas id="exportCanvas" style="display:none;"></canvas>
 
 <script>
-  // State
+  // Resolution presets matching reference screenshot:
+  // 低清: 640×480 (~100KB)
+  // 普清: 1600×1200 (~400KB)
+  // 标清: 2560×1920 (~1MB)
+  const RESOLUTION_PRESETS = {
+    low: {
+      key: 'low',
+      name: '低清',
+      longEdge: 640,
+      shortEdge: 480,
+      targetBytes: 105 * 1024,
+      initialQuality: 0.72
+    },
+    medium: {
+      key: 'medium',
+      name: '普清',
+      longEdge: 1600,
+      shortEdge: 1200,
+      targetBytes: 410 * 1024,
+      initialQuality: 0.78
+    },
+    standard: {
+      key: 'standard',
+      name: '标清',
+      longEdge: 2560,
+      shortEdge: 1920,
+      targetBytes: 1024 * 1024,
+      initialQuality: 0.86
+    }
+  };
+
   const state = {
+    resolutionKey: 'standard', // Default: 标清 2560×1920
     isLandscapeLocked: false,
     useManualTime: false,
     manualDateObj: null,
@@ -723,7 +853,23 @@
     lastDataUrl: ''
   };
 
-  // Generate 14-char alphanumeric anti-counterfeit code
+  function openResolutionModal() {
+    document.getElementById('resModal').classList.add('open');
+  }
+  function closeResolutionModal() {
+    document.getElementById('resModal').classList.remove('open');
+  }
+
+  function selectResolution(key) {
+    state.resolutionKey = key;
+    const preset = RESOLUTION_PRESETS[key];
+    document.querySelectorAll('.res-option').forEach(el => el.classList.remove('selected'));
+    document.getElementById('resOpt-' + key).classList.add('selected');
+    document.getElementById('dispResLabel').textContent = `${preset.name} ${preset.longEdge}×${preset.shortEdge}`;
+    closeResolutionModal();
+    showToast(`已切换为${preset.name}（${preset.longEdge}×${preset.shortEdge}）`);
+  }
+
   function generateCode(len = 14) {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let res = '';
@@ -755,7 +901,6 @@
     document.getElementById('dispTime').textContent = formatDateTime(now);
   }
 
-  // Camera Initialization
   async function startCamera() {
     state.isAlbumMode = false;
     document.getElementById('importedImage').style.display = 'none';
@@ -768,20 +913,29 @@
     try {
       state.stream = await navigator.mediaDevices.getUserMedia({
         video: {
-          facingMode: state.facingMode,
-          width: { ideal: 1920 },
-          height: { ideal: 1080 }
+          facingMode: { ideal: state.facingMode },
+          width: { ideal: 2560 },
+          height: { ideal: 1920 }
         },
         audio: false
       });
       video.srcObject = state.stream;
+      await video.play();
     } catch (err) {
-      console.warn('Camera access unavailable, fallback to album mode:', err);
-      showToast('未检测到摄像头权限，可直接点击左下角“相册选图”加水印');
+      try {
+        state.stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        video.srcObject = state.stream;
+        await video.play();
+      } catch (err2) {
+        showToast('请允许相机权限，或点击左下角“相册选图”');
+      }
     }
   }
 
-  // Toggle Fixed Landscape Mode
+  window.onNativeCameraPermissionGranted = function() {
+    startCamera();
+  };
+
   document.getElementById('btnToggleOrientation').addEventListener('click', () => {
     state.isLandscapeLocked = !state.isLandscapeLocked;
     const btn = document.getElementById('btnToggleOrientation');
@@ -791,34 +945,31 @@
     if (state.isLandscapeLocked) {
       btn.classList.add('active');
       document.getElementById('orientIcon').textContent = '🔄';
-      document.getElementById('orientLabel').textContent = '固定横屏';
+      document.getElementById('orientLabel').textContent = '横屏';
       wmAnchor.classList.add('landscape-locked');
       afAnchor.classList.add('landscape-locked');
       showToast('已切换为固定横屏模式（成片自动横向输出）');
     } else {
       btn.classList.remove('active');
       document.getElementById('orientIcon').textContent = '📱';
-      document.getElementById('orientLabel').textContent = '竖屏模式';
+      document.getElementById('orientLabel').textContent = '竖屏';
       wmAnchor.classList.remove('landscape-locked');
       afAnchor.classList.remove('landscape-locked');
       showToast('已切换为竖屏模式');
     }
   });
 
-  // Grid Toggle
   document.getElementById('btnGrid').addEventListener('click', (e) => {
     const g = document.getElementById('gridOverlay');
     g.classList.toggle('hidden');
     e.currentTarget.classList.toggle('active');
   });
 
-  // Switch Camera
   document.getElementById('btnSwitchCam').addEventListener('click', () => {
     state.facingMode = state.facingMode === 'environment' ? 'user' : 'environment';
     startCamera();
   });
 
-  // Zoom pills
   document.querySelectorAll('.zoom-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       document.querySelectorAll('.zoom-pill').forEach(p => p.classList.remove('active'));
@@ -828,7 +979,6 @@
     });
   });
 
-  // Album Image Import
   document.getElementById('albumInput').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -844,7 +994,6 @@
     reader.readAsDataURL(file);
   });
 
-  // Custom Logo Upload
   document.getElementById('logoFileInput').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -860,7 +1009,6 @@
     reader.readAsDataURL(file);
   });
 
-  // Modal Controls
   function openEditModal() {
     const curDate = state.useManualTime && state.manualDateObj ? state.manualDateObj : new Date();
     document.getElementById('inputDateTime').value = toDatetimeLocalValue(curDate);
@@ -909,7 +1057,6 @@
     const footerVal = document.getElementById('inputFooter').value.trim() || '富山工业城';
     const codeVal = document.getElementById('inputAntiCode').value.trim().toUpperCase();
 
-    // Format title with line break before （ if present
     const formattedTitle = titleVal.includes('（') ? titleVal.replace('（', '<br>（') : titleVal;
     document.getElementById('dispTitle').innerHTML = formattedTitle;
 
@@ -946,7 +1093,6 @@
     showToast('水印设置已更新');
   }
 
-  // Helper: Draw rounded rectangle on Canvas
   function roundRect(ctx, x, y, w, h, r) {
     if (typeof r === 'number') r = { tl: r, tr: r, br: r, bl: r };
     ctx.beginPath();
@@ -962,7 +1108,6 @@
     ctx.closePath();
   }
 
-  // Wrap text helper
   function wrapText(ctx, text, maxWidth) {
     const words = text.split('');
     const lines = [];
@@ -980,55 +1125,99 @@
     return lines;
   }
 
-  // Capture & Composite 1:1 Enterprise Watermark onto High-Res Canvas
+  // Adaptive JPEG compression to match preset file sizes (~100KB / ~400KB / ~1MB)
+  function encodeTargetSizeJpeg(canvas, preset) {
+    let q = preset.initialQuality;
+    let dataUrl = canvas.toDataURL('image/jpeg', q);
+    const calcBytes = (url) => Math.round((url.length - 'data:image/jpeg;base64,'.length) * 0.75);
+
+    let bytes = calcBytes(dataUrl);
+    // Adjust quality in up to 4 quick steps if far above target size
+    let tries = 0;
+    while (bytes > preset.targetBytes * 1.18 && q > 0.32 && tries < 4) {
+      q = Math.max(0.32, q - 0.14);
+      dataUrl = canvas.toDataURL('image/jpeg', q);
+      bytes = calcBytes(dataUrl);
+      tries++;
+    }
+    return { dataUrl, bytes };
+  }
+
+  function formatFileSize(bytes) {
+    if (bytes >= 1024 * 1024) {
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+    return Math.round(bytes / 1024) + ' KB';
+  }
+
+  // Capture & Composite with Selected Resolution
   document.getElementById('btnCapture').addEventListener('click', () => {
     const canvas = document.getElementById('exportCanvas');
     const ctx = canvas.getContext('2d');
+    const preset = RESOLUTION_PRESETS[state.resolutionKey];
 
     let srcEl = state.isAlbumMode ? document.getElementById('importedImage') : document.getElementById('cameraVideo');
     let srcW = state.isAlbumMode ? srcEl.naturalWidth : (srcEl.videoWidth || 1280);
-    let srcH = state.isAlbumMode ? srcEl.naturalHeight : (srcEl.videoHeight || 720);
+    let srcH = state.isAlbumMode ? srcEl.naturalHeight : (srcEl.videoHeight || 960);
 
     if (!srcW || !srcH) {
       srcW = 1280;
       srcH = 960;
     }
 
-    // Determine output dimensions based on Fixed Landscape Mode
+    // Determine orientation (Landscape if locked OR source is already landscape)
     const needRotate = state.isLandscapeLocked && srcH > srcW;
-    const outW = needRotate ? srcH : srcW;
-    const outH = needRotate ? srcW : srcH;
+    const isLandscapeOut = needRotate || (srcW >= srcH);
+
+    // Exact target resolution from preset (640x480, 1600x1200, or 2560x1920)
+    const outW = isLandscapeOut ? preset.longEdge : preset.shortEdge;
+    const outH = isLandscapeOut ? preset.shortEdge : preset.longEdge;
 
     canvas.width = outW;
     canvas.height = outH;
 
+    // Center-crop ("cover") drawing so image never stretches regardless of sensor aspect ratio
     ctx.save();
     if (needRotate) {
-      // Rotate -90 deg so portrait phone held horizontally renders upright landscape
+      // Logical pre-rotation dimensions are outH x outW
+      const preW = outH;
+      const preH = outW;
+      const scaleCover = Math.max(preW / srcW, preH / srcH);
+      const drawW = srcW * scaleCover;
+      const drawH = srcH * scaleCover;
+      const offsetX = (preW - drawW) / 2;
+      const offsetY = (preH - drawH) / 2;
+
       ctx.translate(0, outH);
       ctx.rotate(-Math.PI / 2);
-      ctx.drawImage(srcEl, 0, 0, srcW, srcH);
+      ctx.drawImage(srcEl, offsetX, offsetY, drawW, drawH);
     } else {
+      const scaleCover = Math.max(outW / srcW, outH / srcH);
+      const drawW = srcW * scaleCover;
+      const drawH = srcH * scaleCover;
+      const offsetX = (outW - drawW) / 2;
+      const offsetY = (outH - drawH) / 2;
+
       if (!state.isAlbumMode && state.facingMode === 'user') {
         ctx.translate(outW, 0);
         ctx.scale(-1, 1);
       }
-      ctx.drawImage(srcEl, 0, 0, outW, outH);
+      ctx.drawImage(srcEl, offsetX, offsetY, drawW, drawH);
     }
     ctx.restore();
 
     // ============================================================
-    // 1:1 EXACT RATIO WATERMARK RENDERING ON CANVAS
-    // Measured directly from Reference Image 2 (640x480 -> card 174px wide = 27.18% of image width)
+    // 1:1 CALIBRATED WATERMARK SCALING (Consistent across 640 / 1600 / 2560)
     // ============================================================
-    const scale = outW / 640; // Exact reference base width = 640px
-    const margin = Math.round(12 * scale);
-    const cardW = Math.round(176 * scale);
+    const scale = outW / 1024;
+    const margin = Math.round(14 * scale);
+    const cardW = Math.round(262 * scale);
 
-    const headerH = Math.round(44 * scale);
-    const logoSize = Math.round(32 * scale);
-    const padX = Math.round(7 * scale);
-    const padY = Math.round(6 * scale);
+    const headerH = Math.round(62 * scale);
+    const logoW = Math.round(45 * scale);
+    const logoH = Math.round(48 * scale);
+    const padX = Math.round(10 * scale);
+    const padY = Math.round(7 * scale);
 
     const timeStr = document.getElementById('dispTime').textContent;
     const locVal = document.getElementById('inputLocation').value.trim();
@@ -1037,8 +1226,7 @@
     const titleRaw = document.getElementById('inputTitle').value.trim() || '珠光产业新空间（富山5.0）';
     const footerStr = document.getElementById('inputFooter').value.trim() || '富山工业城';
 
-    // Calculate dynamic body height
-    ctx.font = `600 ${Math.round(9.5 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `600 ${Math.round(13.5 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
     const labelW = ctx.measureText('拍摄时间：').width;
     const valMaxW = cardW - padX * 2 - labelW;
 
@@ -1046,66 +1234,61 @@
     const locLines = locVal ? wrapText(ctx, locVal, valMaxW) : [];
     const remarkLines = wrapText(ctx, remarkStr, valMaxW);
 
-    const lineH = Math.round(13.5 * scale);
+    const lineH = Math.round(19.5 * scale);
     const totalRows = timeLines.length + locLines.length + remarkLines.length;
     const bodyH = padY * 2 + totalRows * lineH;
-    const footerH = Math.round(18 * scale);
+    const footerH = Math.round(24 * scale);
     const totalCardH = headerH + bodyH + footerH;
 
     const cardX = margin;
     const cardY = outH - margin - totalCardH;
-    const radius = Math.round(4 * scale);
+    const radius = Math.round(6 * scale);
 
-    ctx.save();
-    // Card drop shadow
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
-    ctx.shadowBlur = 8 * scale;
-    ctx.shadowOffsetY = 2 * scale;
-    roundRect(ctx, cardX, cardY, cardW, totalCardH, radius);
-    ctx.fillStyle = 'rgba(0,0,0,0.01)';
-    ctx.fill();
-    ctx.restore();
-
-    // 1. Header (#C83939)
+    // 1. Coral-Red Header (#D86868)
     ctx.save();
     roundRect(ctx, cardX, cardY, cardW, headerH, { tl: radius, tr: radius, br: 0, bl: 0 });
-    ctx.fillStyle = '#C83939';
+    ctx.fillStyle = '#D86868';
     ctx.fill();
 
-    // White Logo Square
+    // White Logo Box with "世联资管"
     const logoX = cardX + padX;
-    const logoY = cardY + (headerH - logoSize) / 2;
-    roundRect(ctx, logoX, logoY, logoSize, logoSize, 2 * scale);
+    const logoY = cardY + (headerH - logoH) / 2;
+    roundRect(ctx, logoX, logoY, logoW, logoH, 3 * scale);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
 
     if (state.customLogoImg) {
-      ctx.drawImage(state.customLogoImg, logoX + 2 * scale, logoY + 2 * scale, logoSize - 4 * scale, logoSize - 4 * scale);
+      ctx.drawImage(state.customLogoImg, logoX + 2 * scale, logoY + 2 * scale, logoW - 4 * scale, logoH - 4 * scale);
     } else {
-      // Draw crisp vector Zhuguang emblem
-      const cx = logoX + logoSize / 2;
-      const cy = logoY + logoSize * 0.4;
-      const r = logoSize * 0.24;
-      ctx.strokeStyle = '#C83939';
-      ctx.lineWidth = 1.6 * scale;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - r);
-      ctx.lineTo(cx, cy + r);
-      ctx.stroke();
-      ctx.fillStyle = '#C83939';
-      ctx.font = `bold ${Math.round(6 * scale)}px "PingFang SC", sans-serif`;
+      const iconPad = 4 * scale;
+      const iconW = logoW - iconPad * 2;
+      const iconH = logoH * 0.62;
+      const iconX = logoX + iconPad;
+      const iconY = logoY + 3 * scale;
+      roundRect(ctx, iconX, iconY, iconW, iconH, 2.5 * scale);
+      ctx.fillStyle = '#D34A4A';
+      ctx.fill();
+
+      const cx = iconX + iconW / 2;
+      const cy = iconY + iconH / 2;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.4 * scale;
+      [-5.5 * scale, 0, 5.5 * scale].forEach((dx, i) => {
+        ctx.beginPath();
+        ctx.ellipse(cx + dx, cy, 3.2 * scale, (i === 1 ? 10.5 : 9) * scale, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = '#4A4A4A';
+      ctx.font = `bold ${Math.round(8.2 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('珠光房产', cx, logoY + logoSize - 3.5 * scale);
+      ctx.fillText('世联资管', logoX + logoW / 2, logoY + logoH - 3.5 * scale);
     }
 
-    // Header Title (2 lines centered)
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `bold ${Math.round(10.5 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `bold ${Math.round(15.5 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
     ctx.textAlign = 'center';
-    const titleX = logoX + logoSize + (cardW - padX * 2 - logoSize) / 2;
+    const titleX = logoX + logoW + (cardW - padX * 2 - logoW) / 2;
     if (titleRaw.includes('（')) {
       const parts = titleRaw.split('（');
       ctx.fillText(parts[0], titleX, cardY + headerH * 0.43);
@@ -1115,25 +1298,23 @@
     }
     ctx.restore();
 
-    // 2. Body (Light Translucent Gray)
+    // 2. Frosted White Body
     const bodyY = cardY + headerH;
     ctx.save();
-    ctx.fillStyle = 'rgba(235, 237, 239, 0.88)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.80)';
     ctx.fillRect(cardX, bodyY, cardW, bodyH);
 
-    ctx.font = `600 ${Math.round(9.2 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `600 ${Math.round(13.5 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
     ctx.textAlign = 'left';
-    let curY = bodyY + padY + Math.round(9.5 * scale);
+    let curY = bodyY + padY + Math.round(13.5 * scale);
 
-    // Row 1: Shooting Time
-    ctx.fillStyle = '#141414';
+    ctx.fillStyle = '#181818';
     ctx.fillText('拍摄时间：', cardX + padX, curY);
     timeLines.forEach((ln, idx) => {
       ctx.fillText(ln, cardX + padX + labelW, curY + idx * lineH);
     });
     curY += timeLines.length * lineH;
 
-    // Optional Location Row
     if (locLines.length > 0) {
       ctx.fillText('拍摄地点：', cardX + padX, curY);
       locLines.forEach((ln, idx) => {
@@ -1142,122 +1323,114 @@
       curY += locLines.length * lineH;
     }
 
-    // Row 2: Remark
-    ctx.fillStyle = '#141414';
+    ctx.fillStyle = '#181818';
     ctx.fillText('备        注：', cardX + padX, curY);
-    ctx.fillStyle = remarkRaw ? '#141414' : '#666666';
+    ctx.fillStyle = remarkRaw ? '#181818' : '#6B7280';
     remarkLines.forEach((ln, idx) => {
       ctx.fillText(ln, cardX + padX + labelW, curY + idx * lineH);
     });
     ctx.restore();
 
-    // 3. Footer (#B83232 Deep Red)
+    // 3. Coral-Red Footer (#D35E5E)
     const footerY = bodyY + bodyH;
     ctx.save();
     roundRect(ctx, cardX, footerY, cardW, footerH, { tl: 0, tr: 0, br: radius, bl: radius });
-    ctx.fillStyle = '#B83232';
+    ctx.fillStyle = '#D35E5E';
     ctx.fill();
 
-    // Yellow emblem dot
+    ctx.font = `600 ${Math.round(11.5 * scale)}px "PingFang SC", sans-serif`;
+    const fTxtW = ctx.measureText(footerStr).width;
+    const pillW = Math.round(48 * scale);
+    const pillH = Math.round(15 * scale);
+    const totalFooterContentW = 14 * scale + fTxtW + 6 * scale + pillW;
+    const startX = cardX + (cardW - totalFooterContentW) / 2;
+
     ctx.fillStyle = '#FACC15';
     ctx.beginPath();
-    ctx.arc(cardX + padX + 4 * scale, footerY + footerH / 2, 3.6 * scale, 0, Math.PI * 2);
+    ctx.arc(startX + 5 * scale, footerY + footerH / 2, 4.8 * scale, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `600 ${Math.round(8.2 * scale)}px "PingFang SC", sans-serif`;
     ctx.textAlign = 'left';
-    const fTxtX = cardX + padX + 11 * scale;
+    const fTxtX = startX + 14 * scale;
     ctx.fillText(footerStr, fTxtX, footerY + footerH * 0.68);
 
-    // "团队 专属" pill
-    const fTxtW = ctx.measureText(footerStr).width;
-    const pillX = fTxtX + fTxtW + 4 * scale;
-    const pillW = Math.round(36 * scale);
-    const pillH = Math.round(11 * scale);
+    const pillX = fTxtX + fTxtW + 6 * scale;
     const pillY = footerY + (footerH - pillH) / 2;
-    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.fillStyle = 'rgba(255,255,255,0.24)';
     ctx.fillRect(pillX, pillY, pillW, pillH);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `600 ${Math.round(7.2 * scale)}px "PingFang SC", sans-serif`;
-    ctx.fillText('团队 专属', pillX + 2.5 * scale, pillY + pillH * 0.78);
+    ctx.font = `600 ${Math.round(10 * scale)}px "PingFang SC", sans-serif`;
+    ctx.fillText('团队专属', pillX + 4 * scale, pillY + pillH * 0.78);
     ctx.restore();
 
-    // ============================================================
-    // BOTTOM-RIGHT ANTI-COUNTERFEIT WATERMARK BADGE
-    // ============================================================
+    // Bottom-Right Anti-Counterfeit Badge
     ctx.save();
     const rightX = outW - margin;
     const bottomY = outH - margin;
-    ctx.shadowColor = 'rgba(0,0,0,0.75)';
+    ctx.shadowColor = 'rgba(0,0,0,0.65)';
     ctx.shadowBlur = 3 * scale;
     ctx.textAlign = 'right';
 
-    // Line 3: Anti-fake code
-    ctx.fillStyle = 'rgba(255,255,255,0.92)';
-    ctx.font = `bold ${Math.round(7.2 * scale)}px "Courier New", monospace`;
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    ctx.font = `bold ${Math.round(10.5 * scale)}px "Courier New", monospace`;
     ctx.fillText(`防伪 ${state.antiFakeCode}`, rightX, bottomY);
 
-    // Line 2: 相机 + [真实可验]
-    const tagW = Math.round(38 * scale);
-    const tagH = Math.round(11.5 * scale);
+    const tagW = Math.round(54 * scale);
+    const tagH = Math.round(16 * scale);
     const tagX = rightX - tagW;
-    const tagY = bottomY - Math.round(19.5 * scale);
+    const tagY = bottomY - Math.round(28 * scale);
 
     ctx.shadowBlur = 0;
-    roundRect(ctx, tagX, tagY, tagW, tagH, 2 * scale);
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    roundRect(ctx, tagX, tagY, tagW, tagH, 2.5 * scale);
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
     ctx.fill();
 
     ctx.fillStyle = '#1A2433';
-    ctx.font = `bold ${Math.round(7.8 * scale)}px "PingFang SC", sans-serif`;
+    ctx.font = `bold ${Math.round(11 * scale)}px "PingFang SC", sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText('真实可验', tagX + tagW / 2, tagY + tagH * 0.78);
 
     ctx.shadowBlur = 3 * scale;
-    ctx.fillStyle = 'rgba(255,255,255,0.92)';
-    ctx.font = `bold ${Math.round(8.8 * scale)}px "PingFang SC", sans-serif`;
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    ctx.font = `bold ${Math.round(12.5 * scale)}px "PingFang SC", sans-serif`;
     ctx.textAlign = 'right';
-    ctx.fillText('相机', tagX - 3 * scale, tagY + tagH * 0.8);
+    ctx.fillText('相机', tagX - 4 * scale, tagY + tagH * 0.8);
 
-    // Line 1: 今日水印
-    ctx.font = `800 ${Math.round(11.5 * scale)}px "PingFang SC", sans-serif`;
-    ctx.fillText('今日水印', rightX, tagY - 3 * scale);
+    ctx.font = `800 ${Math.round(16.5 * scale)}px "PingFang SC", sans-serif`;
+    ctx.fillText('今日水印', rightX, tagY - 4 * scale);
     ctx.restore();
 
-    // Export High-Quality JPEG
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+    // Encode JPEG calibrated to target file size (~100KB / ~400KB / ~1MB)
+    const { dataUrl, bytes } = encodeTargetSizeJpeg(canvas, preset);
     state.lastDataUrl = dataUrl;
 
-    // Update bottom-left thumbnail
     document.getElementById('lastThumbBox').innerHTML = `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;"/>`;
     document.getElementById('resultPreviewImg').src = dataUrl;
+    document.getElementById('previewResInfo').textContent = `画质：${preset.name}（${outW}×${outH}）`;
+    document.getElementById('previewSizeInfo').textContent = `体积：约 ${formatFileSize(bytes)}`;
     document.getElementById('previewModal').classList.add('open');
 
-    // Auto refresh anti-fake code for next shot
     refreshAntiFakeCode(false);
   });
 
-  // Save to Local Album (supports Android WebView Native Bridge + Standard Browser Download)
   document.getElementById('btnSaveToAlbum').addEventListener('click', () => {
     if (!state.lastDataUrl) return;
     const filename = `珠光水印_${Date.now()}.jpg`;
 
-    // 1. If running inside our Android APK wrapper, call Native MediaStore saver directly into DCIM/Camera!
     if (window.AndroidNative && typeof window.AndroidNative.saveImageToGallery === 'function') {
       window.AndroidNative.saveImageToGallery(state.lastDataUrl, filename);
       showToast('已直接写入手机系统相册 (DCIM/珠光水印相机)');
       return;
     }
 
-    // 2. Standard browser download fallback
     const link = document.createElement('a');
     link.href = state.lastDataUrl;
     link.download = filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('照片已保存到本地下载/相册');
+    showToast('照片已保存到本地相册');
   });
 
   function closePreviewModal() {
@@ -1272,7 +1445,6 @@
     t._timer = setTimeout(() => t.classList.remove('show'), 2400);
   }
 
-  // Init
   refreshAntiFakeCode(false);
   updateClock();
   setInterval(updateClock, 5000);
