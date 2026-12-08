@@ -172,23 +172,21 @@
       font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
     }
     .wm-header {
-      background: #D86868;
-      padding: 6px 8px;
+      background: #D66161;
+      padding: 0;
       display: flex;
-      align-items: center;
-      gap: 7px;
+      align-items: stretch;
+      min-height: 52px;
     }
     .wm-logo-box {
-      width: 34px;
-      height: 36px;
+      width: 52px;
       background: #FFFFFF;
-      border-radius: 3px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2px;
+      padding: 4px 3px 3px;
       overflow: hidden;
     }
     .wm-logo-box img {
@@ -200,10 +198,14 @@
       color: #FFFFFF;
       font-size: 12px;
       font-weight: 700;
-      line-height: 1.28;
+      line-height: 1.3;
       letter-spacing: 0.2px;
       text-align: center;
       flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 6px;
     }
 
     .wm-body {
@@ -618,13 +620,22 @@
       <div class="wm-card" id="wmCard">
         <div class="wm-header">
           <div class="wm-logo-box" id="wmLogoBox">
-            <svg viewBox="0 0 64 68" width="30" height="32">
-              <rect x="10" y="3" width="44" height="44" rx="4" fill="#D34A4A"/>
-              <ellipse cx="24" cy="25" rx="4.5" ry="13" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
-              <ellipse cx="32" cy="25" rx="4.5" ry="15" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
-              <ellipse cx="40" cy="25" rx="4.5" ry="13" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
-              <path d="M16 25 Q32 20 48 25" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
-              <text x="32" y="61" font-size="11.5" font-weight="bold" fill="#4A4A4A" text-anchor="middle" letter-spacing="0.5">世联资管</text>
+            <svg viewBox="0 0 80 82" width="44" height="45">
+              <!-- Sharp-cornered crimson square -->
+              <rect x="14" y="2" width="52" height="52" fill="#C83737"/>
+              <!-- 4 vertical curved arcs matching Worldunion ("世联资管") emblem -->
+              <!-- Left outer curve -->
+              <path d="M 27 14 C 23 22, 23 34, 27 42" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/>
+              <!-- Left inner curve (taller, sweeping top-right to bottom-right) -->
+              <path d="M 38 9 C 31 19, 31 37, 38 47" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- Right inner curve (taller, sweeping top-left to bottom-left) -->
+              <path d="M 42 9 C 49 19, 49 37, 42 47" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- Right outer curve -->
+              <path d="M 53 14 C 57 22, 57 34, 53 42" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/>
+              <!-- Horizontal crossbar / equator -->
+              <path d="M 24 28 Q 40 26.5 56 28" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Crisp dark gray "世联资管" text -->
+              <text x="40" y="73" font-size="14.5" font-weight="700" fill="#4B4B4B" text-anchor="middle" letter-spacing="1" font-family="PingFang SC, Microsoft YaHei, SimHei, sans-serif">世联资管</text>
             </svg>
           </div>
           <div class="wm-title-text" id="dispTitle">珠光产业新空间<br>（富山5.0）</div>
@@ -1244,51 +1255,82 @@
     const cardY = outH - margin - totalCardH;
     const radius = Math.round(6 * scale);
 
-    // 1. Coral-Red Header (#D86868)
+    // 1. Header: Left Flush White Logo Panel + Right Coral-Red Title Block (#D66161)
     ctx.save();
     roundRect(ctx, cardX, cardY, cardW, headerH, { tl: radius, tr: radius, br: 0, bl: 0 });
-    ctx.fillStyle = '#D86868';
-    ctx.fill();
+    ctx.clip();
 
-    // White Logo Box with "世联资管"
-    const logoX = cardX + padX;
-    const logoY = cardY + (headerH - logoH) / 2;
-    roundRect(ctx, logoX, logoY, logoW, logoH, 3 * scale);
+    // Right coral-red background
+    ctx.fillStyle = '#D66161';
+    ctx.fillRect(cardX, cardY, cardW, headerH);
+
+    // Left flush white panel (64px on 1024px scale, flush to top-left corner)
+    const panelW = Math.round(64 * scale);
     ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
+    ctx.fillRect(cardX, cardY, panelW, headerH);
 
     if (state.customLogoImg) {
-      ctx.drawImage(state.customLogoImg, logoX + 2 * scale, logoY + 2 * scale, logoW - 4 * scale, logoH - 4 * scale);
+      ctx.drawImage(state.customLogoImg, cardX + 3 * scale, cardY + 3 * scale, panelW - 6 * scale, headerH - 6 * scale);
     } else {
-      const iconPad = 4 * scale;
-      const iconW = logoW - iconPad * 2;
-      const iconH = logoH * 0.62;
-      const iconX = logoX + iconPad;
-      const iconY = logoY + 3 * scale;
-      roundRect(ctx, iconX, iconY, iconW, iconH, 2.5 * scale);
-      ctx.fillStyle = '#D34A4A';
-      ctx.fill();
+      // Exact Worldunion ("世联资管") sharp crimson square + 4-arc emblem + text
+      const sqSize = Math.round(37 * scale);
+      const sqX = cardX + (panelW - sqSize) / 2;
+      const sqY = cardY + Math.round(5 * scale);
 
-      const cx = iconX + iconW / 2;
-      const cy = iconY + iconH / 2;
+      ctx.fillStyle = '#C83737';
+      ctx.fillRect(sqX, sqY, sqSize, sqSize);
+
+      // Map 80x52 internal coordinate space of the emblem onto sqSize x sqSize
+      const u = sqSize / 52;
       ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1.4 * scale;
-      [-5.5 * scale, 0, 5.5 * scale].forEach((dx, i) => {
-        ctx.beginPath();
-        ctx.ellipse(cx + dx, cy, 3.2 * scale, (i === 1 ? 10.5 : 9) * scale, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      });
+      ctx.lineCap = 'round';
 
-      ctx.fillStyle = '#4A4A4A';
-      ctx.font = `bold ${Math.round(8.2 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+      // Left outer curve
+      ctx.lineWidth = 2.6 * u;
+      ctx.beginPath();
+      ctx.moveTo(sqX + 13 * u, sqY + 12 * u);
+      ctx.bezierCurveTo(sqX + 9 * u, sqY + 20 * u, sqX + 9 * u, sqY + 32 * u, sqX + 13 * u, sqY + 40 * u);
+      ctx.stroke();
+
+      // Left inner curve (taller)
+      ctx.lineWidth = 2.7 * u;
+      ctx.beginPath();
+      ctx.moveTo(sqX + 24 * u, sqY + 7 * u);
+      ctx.bezierCurveTo(sqX + 17 * u, sqY + 17 * u, sqX + 17 * u, sqY + 35 * u, sqX + 24 * u, sqY + 45 * u);
+      ctx.stroke();
+
+      // Right inner curve (taller)
+      ctx.beginPath();
+      ctx.moveTo(sqX + 28 * u, sqY + 7 * u);
+      ctx.bezierCurveTo(sqX + 35 * u, sqY + 17 * u, sqX + 35 * u, sqY + 35 * u, sqX + 28 * u, sqY + 45 * u);
+      ctx.stroke();
+
+      // Right outer curve
+      ctx.lineWidth = 2.6 * u;
+      ctx.beginPath();
+      ctx.moveTo(sqX + 39 * u, sqY + 12 * u);
+      ctx.bezierCurveTo(sqX + 43 * u, sqY + 20 * u, sqX + 43 * u, sqY + 32 * u, sqX + 39 * u, sqY + 40 * u);
+      ctx.stroke();
+
+      // Horizontal equator crossbar
+      ctx.lineWidth = 2.3 * u;
+      ctx.beginPath();
+      ctx.moveTo(sqX + 10 * u, sqY + 26 * u);
+      ctx.quadraticCurveTo(sqX + 26 * u, sqY + 24.5 * u, sqX + 42 * u, sqY + 26 * u);
+      ctx.stroke();
+
+      // "世联资管" text below crimson square
+      ctx.fillStyle = '#4B4B4B';
+      ctx.font = `bold ${Math.round(10.5 * scale)}px "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('世联资管', logoX + logoW / 2, logoY + logoH - 3.5 * scale);
+      ctx.fillText('世联资管', cardX + panelW / 2, cardY + headerH - Math.round(5.5 * scale));
     }
 
+    // Header Title centered in the right coral-red section
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `bold ${Math.round(15.5 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
     ctx.textAlign = 'center';
-    const titleX = logoX + logoW + (cardW - padX * 2 - logoW) / 2;
+    const titleX = cardX + panelW + (cardW - panelW) / 2;
     if (titleRaw.includes('（')) {
       const parts = titleRaw.split('（');
       ctx.fillText(parts[0], titleX, cardY + headerH * 0.43);
