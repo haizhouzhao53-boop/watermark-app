@@ -143,7 +143,7 @@
     }
 
     /* ============================================================
-       1:1 像素级复刻企业水印卡片（世联资管纯左侧3条弧线 + 精准比例）
+       1:1 像素级复刻企业水印卡片（世联资管左3+右2弧线 + 精准比例）
        ============================================================ */
     .wm-card-anchor {
       position: absolute;
@@ -317,9 +317,9 @@
     }
     .af-code {
       font-family: "PingFang SC", "Microsoft YaHei", "Roboto", sans-serif;
-      font-size: 7px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.90);
+      font-size: 7.2px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.94);
       letter-spacing: 0.1px;
       margin-top: 2px;
       display: flex;
@@ -555,17 +555,18 @@
       <div class="wm-card" id="wmCard">
         <div class="wm-header">
           <div class="wm-logo-box" id="wmLogoBox">
-            <!-- 1:1 世联资管 LOGO（仅左侧 3 条清晰间距外凸弧线 + 贯穿中线，右侧干净留红） -->
+            <!-- 1:1 世联资管原相机 LOGO（左侧 3 条向左外凸白弧线 + 右侧 2 条向右外凸白弧线 + 贯穿中线） -->
             <svg viewBox="0 0 64 68" width="38" height="40">
               <rect x="2" y="2" width="60" height="44" rx="2.5" fill="#D8383A"/>
-              <!-- 第 1 条（最外侧粗白弧线） -->
-              <path d="M25 8 Q9 24 25 40" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- 第 2 条（中间清晰独立白弧线） -->
-              <path d="M31.5 8 Q18.5 24 31.5 40" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- 第 3 条（内侧独立白弧线） -->
-              <path d="M38 8 Q28 24 38 40" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- 左侧 3 条向左外凸弧线 -->
+              <path d="M19 8 Q8.5 24 19 40" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M24.5 7.5 Q15.5 24 24.5 40.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M30 7 Q22.5 24 30 41" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+              <!-- 右侧 2 条向右外凸弧线 -->
+              <path d="M35.5 7.5 Q43.5 24 35.5 40.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M41.5 8 Q51.5 24 41.5 40" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
               <!-- 贯穿水平横线 -->
-              <line x1="9" y1="24" x2="55" y2="24" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="12" y1="24" x2="48" y2="24" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
               <!-- 下方宽体 世联资管 -->
               <text x="32" y="61" font-size="13.5" font-weight="800" fill="#2B2B2B" text-anchor="middle" letter-spacing="1.2">世联资管</text>
             </svg>
@@ -575,7 +576,7 @@
         <div class="wm-body">
           <div class="wm-row">
             <span class="wm-label"><span>拍摄时间</span><span>：</span></span>
-            <span class="wm-val" id="dispTime">2026.12.08 17:05</span>
+            <span class="wm-val" id="dispTime">2026.12.09 09:25</span>
           </div>
           <div class="wm-row" id="dispLocRow" style="display:none;">
             <span class="wm-label"><span>拍摄地点</span><span>：</span></span>
@@ -606,8 +607,8 @@
         <span class="af-verify-tag">真实可验</span>
       </div>
       <div class="af-code">
-        <span style="font-weight:700;">防伪</span>
-        <span id="dispAntiFakeCode" style="font-weight:600;letter-spacing:0.15px;">LE6E3PD93KL1BP</span>
+        <span>防伪</span>
+        <span id="dispAntiFakeCode" style="letter-spacing:0.15px;">GB9Y1Y61H22ENG</span>
       </div>
     </div>
 
@@ -986,8 +987,8 @@
 
   // ============================================================
   // 1:1 像素级复刻成片 Canvas 绘制
-  // - 世联资管 LOGO：严格仅左侧 3 条明显间距外凸白弧线 + 贯穿中线
-  // - 右下角防伪码：1:1 字号、粗细、间距与右下边距
+  // - 世联资管 LOGO：严格复刻原相机图：左侧 3 条向左外凸弧线 + 右侧 2 条向右外凸弧线 + 贯穿中线
+  // - 右下角防伪码：1:1 复刻“今日水印 / 相机 [真实可验] / 防伪 XXXXXXXXXXXXXX”位置、字号、加粗字重
   // ============================================================
   document.getElementById('btnCapture').addEventListener('click', () => {
     const canvas = document.getElementById('exportCanvas');
@@ -1086,7 +1087,7 @@
     if (state.customLogoImg) {
       ctx.drawImage(state.customLogoImg, logoX + 3 * scale, logoY + 3 * scale, logoBoxW - 6 * scale, logoBoxH - 6 * scale);
     } else {
-      // 1:1 世联资管 LOGO（严格仅左侧 3 条明显间隔的白色外凸弧线 + 贯穿横线）
+      // 1:1 世联资管原相机 LOGO（左侧 3 条向左外凸白弧线 + 右侧 2 条向右外凸白弧线 + 贯穿中线）
       const innerPad = 3.5 * scale;
       const redW = logoBoxW - innerPad * 2;
       const redH = 42 * scale;
@@ -1098,38 +1099,45 @@
       ctx.fill();
 
       const cy = redY + redH / 2;
-      const topY = redY + 5.5 * scale;
-      const botY = redY + redH - 5.5 * scale;
-
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineCap = 'round';
+      ctx.lineWidth = 1.9 * scale;
 
-      // 第 1 条弧线（最左侧外弧，粗细 2.2）
-      ctx.lineWidth = 2.2 * scale;
+      // 左侧第 1 条弧线（最左外弧，向左凸）
       ctx.beginPath();
-      ctx.moveTo(redX + 20.5 * scale, topY);
-      ctx.quadraticCurveTo(redX + 5.5 * scale, cy, redX + 20.5 * scale, botY);
+      ctx.moveTo(redX + 16.5 * scale, redY + 6.0 * scale);
+      ctx.quadraticCurveTo(redX + 6.5 * scale, cy, redX + 16.5 * scale, redY + redH - 6.0 * scale);
       ctx.stroke();
 
-      // 第 2 条弧线（中间弧，与第1条保持清晰间距，粗细 2.0）
-      ctx.lineWidth = 2.0 * scale;
+      // 左侧第 2 条弧线（左中弧，向左凸）
       ctx.beginPath();
-      ctx.moveTo(redX + 27.0 * scale, topY);
-      ctx.quadraticCurveTo(redX + 14.5 * scale, cy, redX + 27.0 * scale, botY);
+      ctx.moveTo(redX + 22.0 * scale, redY + 5.5 * scale);
+      ctx.quadraticCurveTo(redX + 13.5 * scale, cy, redX + 22.0 * scale, redY + redH - 5.5 * scale);
       ctx.stroke();
 
-      // 第 3 条弧线（内侧弧，与第2条保持清晰间距，粗细 1.85）
-      ctx.lineWidth = 1.85 * scale;
+      // 左侧第 3 条弧线（左内弧，向左凸）
       ctx.beginPath();
-      ctx.moveTo(redX + 33.5 * scale, topY);
-      ctx.quadraticCurveTo(redX + 23.5 * scale, cy, redX + 33.5 * scale, botY);
+      ctx.moveTo(redX + 27.5 * scale, redY + 5.0 * scale);
+      ctx.quadraticCurveTo(redX + 20.5 * scale, cy, redX + 27.5 * scale, redY + redH - 5.0 * scale);
+      ctx.stroke();
+
+      // 右侧第 1 条弧线（右内弧，向右凸）
+      ctx.beginPath();
+      ctx.moveTo(redX + 33.0 * scale, redY + 5.5 * scale);
+      ctx.quadraticCurveTo(redX + 41.0 * scale, cy, redX + 33.0 * scale, redY + redH - 5.5 * scale);
+      ctx.stroke();
+
+      // 右侧第 2 条弧线（最右外弧，向右凸）
+      ctx.beginPath();
+      ctx.moveTo(redX + 39.0 * scale, redY + 6.0 * scale);
+      ctx.quadraticCurveTo(redX + 49.0 * scale, cy, redX + 39.0 * scale, redY + redH - 6.0 * scale);
       ctx.stroke();
 
       // 贯穿水平横线
-      ctx.lineWidth = 2.1 * scale;
+      ctx.lineWidth = 1.9 * scale;
       ctx.beginPath();
-      ctx.moveTo(redX + 6.5 * scale, cy);
-      ctx.lineTo(redX + redW - 6.5 * scale, cy);
+      ctx.moveTo(redX + 10.0 * scale, cy);
+      ctx.lineTo(redX + 45.5 * scale, cy);
       ctx.stroke();
 
       // 下方宽体“世联资管”
@@ -1270,42 +1278,42 @@
 
     // ============================================================
     // 右下角“今日水印相机 / 真实可验 / 防伪码” 1:1 像素级复刻渲染
-    // 严格校准位置（距右 16px、距底 14px）、字号（10.2px）、字重与字距
+    // 对照原相机图：距右 16px、距底 14px，防伪码粗体醒目，与左下底边齐平
     // ============================================================
     ctx.save();
     const rightX = outW - 16 * scale;
     const bottomY = outH - 14 * scale;
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
     ctx.shadowBlur = 2.5 * scale;
     ctx.shadowOffsetY = 1 * scale;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'alphabetic';
 
-    // 第 3 行：防伪 + 14位防伪码（分段绘制确保“防伪”与编号的字重、字号、间距 1:1 一致）
+    // 第 3 行：防伪 + 14位防伪码（原相机为粗体宽字形，与左下卡片底边齐平）
     const codeFont = '"PingFang SC", "Microsoft YaHei", "Roboto", sans-serif';
-    ctx.font = `600 ${10.2 * scale}px ${codeFont}`;
+    ctx.font = `800 ${10.6 * scale}px ${codeFont}`;
     const codeStr = state.antiFakeCode;
     const codeW = ctx.measureText(codeStr).width;
 
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
     ctx.fillText(codeStr, rightX, bottomY);
 
-    ctx.font = `700 ${10.2 * scale}px ${codeFont}`;
+    ctx.font = `800 ${10.6 * scale}px ${codeFont}`;
     ctx.fillText('防伪', rightX - codeW - 3.5 * scale, bottomY);
 
     // 第 2 行：相机 + 白底黑字 [真实可验]
     const tagTxt = '真实可验';
-    ctx.font = `800 ${12.2 * scale}px ${fontStack}`;
+    ctx.font = `800 ${12.4 * scale}px ${fontStack}`;
     const tagPad = 4.2 * scale;
     const tagW = ctx.measureText(tagTxt).width + tagPad * 2;
-    const tagH = 16.5 * scale;
+    const tagH = 16.8 * scale;
     const tagX = rightX - tagW;
-    const row2BaseY = bottomY - 15.5 * scale;
-    const tagY = row2BaseY - 13.0 * scale;
+    const row2BaseY = bottomY - 16.0 * scale;
+    const tagY = row2BaseY - 13.2 * scale;
 
     ctx.save();
     roundRect(ctx, tagX, tagY, tagW, tagH, 2.2 * scale);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
     ctx.fill();
     ctx.restore();
 
@@ -1313,21 +1321,21 @@
     ctx.shadowBlur = 0;
     ctx.shadowOffsetY = 0;
     ctx.fillStyle = '#1E242B';
-    ctx.font = `800 ${12.2 * scale}px ${fontStack}`;
+    ctx.font = `800 ${12.4 * scale}px ${fontStack}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(tagTxt, tagX + tagW / 2, tagY + tagH / 2 + 0.4 * scale);
     ctx.restore();
 
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-    ctx.font = `800 ${15.0 * scale}px ${fontStack}`;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+    ctx.font = `800 ${15.4 * scale}px ${fontStack}`;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'alphabetic';
     ctx.fillText('相机', tagX - 3.5 * scale, row2BaseY);
 
     // 第 1 行：今日水印
-    ctx.font = `800 ${21.0 * scale}px ${fontStack}`;
-    ctx.fillText('今日水印', rightX, row2BaseY - 19.5 * scale);
+    ctx.font = `800 ${21.5 * scale}px ${fontStack}`;
+    ctx.fillText('今日水印', rightX, row2BaseY - 19.8 * scale);
     ctx.restore();
 
     // Export High-Quality JPEG
