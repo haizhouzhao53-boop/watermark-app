@@ -147,7 +147,7 @@
     }
 
     /* ============================================================
-       1:1 Calibrated Enterprise Watermark Card (Matched to Image 2)
+       1:1 Calibrated Enterprise Watermark Card
        ============================================================ */
     .wm-card-anchor {
       position: absolute;
@@ -166,20 +166,20 @@
       transform: rotate(90deg) translateY(-100%);
     }
 
-    /* 卡片尺寸、4边角弧度 100% 还原第二张原图 */
     .wm-card {
       width: 224px;
-      border-radius: 5.5px;
+      border-radius: 6px;
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0,0,0,0.16);
       font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
+    /* Extracted exact coral-red alpha from Image 3: rgba(205, 86, 86, 0.72) */
     .wm-header {
-      background: rgba(214, 98, 98, 0.90);
+      background: rgba(205, 86, 86, 0.72);
       padding: 0;
       display: flex;
       align-items: stretch;
-      min-height: 55px;
+      min-height: 56px;
     }
     .wm-logo-box {
       width: 56px;
@@ -189,38 +189,38 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 4px 3px 3px;
+      padding: 3px 2px 2px;
       overflow: hidden;
     }
     .wm-logo-box svg {
-      opacity: 1;
+      display: block;
     }
     .wm-logo-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      opacity: 1;
     }
+    /* Left-aligned two-line title matching Image 2 exact indentation */
     .wm-title-text {
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.32;
       letter-spacing: 0.2px;
-      text-align: center;
+      text-align: left;
       flex: 1;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
-      padding: 6px 6px;
+      padding: 5px 8px 5px 16px;
     }
 
-    /* 拍摄时间、备注字体粗度 100% 还原第二张原图（600 中黑体加粗） */
+    /* Body typography matched 100% to Image 2 (600 Semi-Bold #16181C) */
     .wm-body {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(3px);
       padding: 6px 9px;
-      color: #141619;
+      color: #16181C;
       font-size: 10.8px;
       line-height: 1.48;
       font-weight: 600;
@@ -231,21 +231,21 @@
       align-items: flex-start;
     }
     .wm-label-box {
-      width: 43px;
+      width: 44px;
       flex-shrink: 0;
       display: flex;
       justify-content: space-between;
-      color: #141619;
+      color: #16181C;
       font-weight: 600;
     }
     .wm-colon {
       flex-shrink: 0;
-      color: #141619;
+      color: #16181C;
       margin-right: 1px;
       font-weight: 600;
     }
     .wm-val {
-      color: #141619;
+      color: #16181C;
       font-weight: 600;
       word-break: break-all;
     }
@@ -254,33 +254,35 @@
       font-weight: 600;
     }
 
+    /* Footer with identical extracted coral-red alpha rgba(205, 86, 86, 0.72) */
     .wm-footer {
-      background: rgba(214, 98, 98, 0.90);
+      background: rgba(205, 86, 86, 0.72);
       padding: 4px 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
       color: #FFFFFF;
-      font-size: 9.8px;
-      font-weight: 600;
+      font-size: 10px;
+      font-weight: 700;
     }
     .wm-footer-icon {
-      width: 11.5px;
-      height: 11.5px;
+      width: 12px;
+      height: 12px;
       flex-shrink: 0;
     }
     .wm-team-badge {
-      background: rgba(255, 255, 255, 0.24);
-      border: 0.5px solid rgba(255,255,255,0.52);
+      background: rgba(255, 255, 255, 0.14);
+      border: 0.7px solid rgba(255, 255, 255, 0.65);
       border-radius: 2px;
       padding: 0 3.5px;
       font-size: 8.5px;
+      font-weight: 600;
       line-height: 1.3;
     }
 
     /* ============================================================
-       Bottom-Right Anti-Counterfeit Badge (100% Matched to Image 2)
+       Bottom-Right Anti-Counterfeit Badge
        ============================================================ */
     .anti-fake-anchor {
       position: absolute;
@@ -307,7 +309,6 @@
       flex-direction: column;
       align-items: stretch;
     }
-    /* 第一行：今日水印 */
     .af-top {
       display: flex;
       align-items: center;
@@ -335,7 +336,6 @@
       background: #F5C342;
       box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.3);
     }
-    /* 第二行：相机 + [真实可验] */
     .af-sub {
       display: flex;
       align-items: center;
@@ -363,7 +363,6 @@
       letter-spacing: 0.3px;
       text-shadow: 0 1px 1.8px rgba(0, 0, 0, 0.48);
     }
-    /* 第三行：防伪 GB9Y1Y61H22ENG */
     .af-code {
       font-family: "Roboto", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       font-style: normal;
@@ -680,17 +679,28 @@
       <div class="wm-card" id="wmCard">
         <div class="wm-header">
           <div class="wm-logo-box" id="wmLogoBox">
-            <svg viewBox="0 0 80 82" width="46" height="47">
-              <rect x="14" y="2" width="52" height="52" fill="#C83737"/>
-              <path d="M 27 14 C 23 22, 23 34, 27 42" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/>
-              <path d="M 38 9 C 31 19, 31 37, 38 47" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M 42 9 C 49 19, 49 37, 42 47" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M 53 14 C 57 22, 57 34, 53 42" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/>
-              <path d="M 24 28 Q 40 26.5 56 28" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-              <text x="40" y="73" font-size="14.5" font-weight="700" fill="#2D2F33" text-anchor="middle" letter-spacing="1" font-family="PingFang SC, Microsoft YaHei, SimHei, sans-serif">世联资管</text>
+            <!-- 100% Pixel-Matched Shilian Asset Management Logo (Image 1) -->
+            <svg viewBox="0 0 100 100" width="52" height="52">
+              <!-- Subtle outer border on red square -->
+              <rect x="21" y="6" width="58" height="58" fill="#C93637" stroke="#A64B4B" stroke-width="0.8"/>
+              <!-- Left outer crescent arc -->
+              <path d="M 36.5 18.5 C 31.5 27.5, 31.5 42.5, 36.5 51.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Left inner crescent arc -->
+              <path d="M 48.2 12.5 C 40.5 24, 40.5 46, 48.2 57.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- Right inner crescent arc -->
+              <path d="M 51.8 12.5 C 59.5 24, 59.5 46, 51.8 57.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- Right outer crescent arc -->
+              <path d="M 63.5 18.5 C 68.5 27.5, 68.5 42.5, 63.5 51.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Horizontal arched equator line -->
+              <path d="M 33.5 35.5 Q 50 33.2 66.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round"/>
+              <!-- Crisp dark gray "世联资管" text aligned with square width -->
+              <text x="50" y="88" font-size="18.5" font-weight="700" fill="#3A3D42" text-anchor="middle" letter-spacing="1.2" font-family="PingFang SC, Microsoft YaHei, SimHei, sans-serif">世联资管</text>
             </svg>
           </div>
-          <div class="wm-title-text" id="dispTitle">珠光产业新空间<br>（富山5.0）</div>
+          <div class="wm-title-text" id="dispTitle">
+            <div>珠光产业新空间</div>
+            <div>（富山5.0）</div>
+          </div>
         </div>
         <div class="wm-body">
           <div class="wm-row">
@@ -710,8 +720,9 @@
           </div>
         </div>
         <div class="wm-footer">
-          <svg class="wm-footer-icon" viewBox="0 0 24 24" fill="#FACC15">
-            <path d="M12 2L14.8 5.2L19 4.5L19.8 8.7L23 11.5L20.5 15L21.5 19.2L17.3 20.2L14.5 23.5L11 21.2L7.5 23.5L4.7 20.2L0.5 19.2L1.5 15L-1 11.5L2.2 8.7L3 4.5L7.2 5.2L12 2Z"/>
+          <svg class="wm-footer-icon" viewBox="0 0 24 24">
+            <path d="M12 2L14.8 5.2L19 4.5L19.8 8.7L23 11.5L20.5 15L21.5 19.2L17.3 20.2L14.5 23.5L11 21.2L7.5 23.5L4.7 20.2L0.5 19.2L1.5 15L-1 11.5L2.2 8.7L3 4.5L7.2 5.2L12 2Z" fill="#FACC15"/>
+            <path d="M8 12.2L10.8 15L16.5 9.2" fill="none" stroke="#C97A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span id="dispFooter">富山工业城</span>
           <span class="wm-team-badge">团队专属</span>
@@ -1121,8 +1132,13 @@
     const footerVal = document.getElementById('inputFooter').value.trim() || '富山工业城';
     const codeVal = document.getElementById('inputAntiCode').value.trim().toUpperCase();
 
-    const formattedTitle = titleVal.includes('（') ? titleVal.replace('（', '<br>（') : titleVal;
-    document.getElementById('dispTitle').innerHTML = formattedTitle;
+    const dispTitle = document.getElementById('dispTitle');
+    if (titleVal.includes('（')) {
+      const parts = titleVal.split('（');
+      dispTitle.innerHTML = `<div>${parts[0]}</div><div>（${parts[1]}</div>`;
+    } else {
+      dispTitle.textContent = titleVal;
+    }
 
     if (dtVal) {
       state.useManualTime = true;
@@ -1265,13 +1281,13 @@
     ctx.restore();
 
     // ============================================================
-    // 1:1 CALIBRATED WATERMARK SCALING (100% Matched to Image 2)
+    // 1:1 PIXEL-EXTRACTED WATERMARK COMPOSITING (Images 1, 2, 3)
     // ============================================================
     const scale = outW / 1024;
     const margin = Math.round(15 * scale);
     const cardW = Math.round(296 * scale);
 
-    const headerH = Math.round(70 * scale);
+    const headerH = Math.round(73 * scale);
     const padX = Math.round(11 * scale);
     const padY = Math.round(8 * scale);
 
@@ -1282,7 +1298,7 @@
     const titleRaw = document.getElementById('inputTitle').value.trim() || '珠光产业新空间（富山5.0）';
     const footerStr = document.getElementById('inputFooter').value.trim() || '富山工业城';
 
-    // 2. 拍摄时间、备注字体粗度 100% 还原第二张原图（600 中黑体加粗）
+    // Exact 600 Semi-Bold body typography from Image 2
     const bodyFontSize = Math.round(14.8 * scale);
     const bodyFont = `600 ${bodyFontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
     ctx.font = bodyFont;
@@ -1303,99 +1319,111 @@
 
     const cardX = margin;
     const cardY = outH - margin - totalCardH;
-    // 3. 品牌LOGO 4个边角弧度 100% 还原第二张原图
     const radius = Math.round(7.5 * scale);
 
-    // 1. Header: Solid White Logo Panel + Coral-Red Title Block (100% Opacity Matched to Image 2)
+    // Extracted coral-red color & transparency from Image 3: rgba(205, 86, 86, 0.72)
+    const coralRedFill = 'rgba(205, 86, 86, 0.72)';
+
+    // 1. Header: Solid White Logo Panel + Extracted Coral-Red Title Block
     ctx.save();
     roundRect(ctx, cardX, cardY, cardW, headerH, { tl: radius, tr: radius, br: 0, bl: 0 });
     ctx.clip();
 
-    // Right coral-red background
-    ctx.fillStyle = 'rgba(214, 98, 98, 0.90)';
-    ctx.fillRect(cardX, cardY, cardW, headerH);
+    const panelW = Math.round(73 * scale);
 
-    // Left solid white logo panel
-    const panelW = Math.round(72 * scale);
+    // Draw right coral-red background ONLY to the right of white logo panel so alpha doesn't stack on white
+    ctx.fillStyle = coralRedFill;
+    ctx.fillRect(cardX + panelW, cardY, cardW - panelW, headerH);
+
+    // Left 100% opaque pure white logo panel (Image 1)
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(cardX, cardY, panelW, headerH);
 
-    // Solid opaque logo graphics & "世联资管" text
+    // Render 100% Pixel-Matched Shilian Asset Management Logo (Image 1)
     if (state.customLogoImg) {
-      ctx.drawImage(state.customLogoImg, cardX + 4 * scale, cardY + 4 * scale, panelW - 8 * scale, headerH - 8 * scale);
+      ctx.drawImage(state.customLogoImg, cardX + 3 * scale, cardY + 3 * scale, panelW - 6 * scale, headerH - 6 * scale);
     } else {
-      const sqSize = Math.round(42 * scale);
+      const sqSize = Math.round(45 * scale);
       const sqX = cardX + (panelW - sqSize) / 2;
-      const sqY = cardY + Math.round(6 * scale);
+      const sqY = cardY + Math.round(5.5 * scale);
 
-      ctx.fillStyle = '#C83737';
+      ctx.fillStyle = '#C93637';
       ctx.fillRect(sqX, sqY, sqSize, sqSize);
+      ctx.strokeStyle = 'rgba(166, 75, 75, 0.45)';
+      ctx.lineWidth = Math.max(0.8, 0.7 * scale);
+      ctx.strokeRect(sqX, sqY, sqSize, sqSize);
 
-      const u = sqSize / 52;
+      const u = sqSize / 58;
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineCap = 'round';
 
-      ctx.lineWidth = 2.6 * u;
+      // Left outer crescent arc
+      ctx.lineWidth = 3.2 * u;
       ctx.beginPath();
-      ctx.moveTo(sqX + 13 * u, sqY + 12 * u);
-      ctx.bezierCurveTo(sqX + 9 * u, sqY + 20 * u, sqX + 9 * u, sqY + 32 * u, sqX + 13 * u, sqY + 40 * u);
+      ctx.moveTo(sqX + 15.5 * u, sqY + 12.5 * u);
+      ctx.bezierCurveTo(sqX + 10.5 * u, sqY + 21.5 * u, sqX + 10.5 * u, sqY + 36.5 * u, sqX + 15.5 * u, sqY + 45.5 * u);
       ctx.stroke();
 
-      ctx.lineWidth = 2.7 * u;
+      // Left inner crescent arc
+      ctx.lineWidth = 3.4 * u;
       ctx.beginPath();
-      ctx.moveTo(sqX + 24 * u, sqY + 7 * u);
-      ctx.bezierCurveTo(sqX + 17 * u, sqY + 17 * u, sqX + 17 * u, sqY + 35 * u, sqX + 24 * u, sqY + 45 * u);
+      ctx.moveTo(sqX + 27.2 * u, sqY + 6.5 * u);
+      ctx.bezierCurveTo(sqX + 19.5 * u, sqY + 18 * u, sqX + 19.5 * u, sqY + 40 * u, sqX + 27.2 * u, sqY + 51.5 * u);
       ctx.stroke();
 
-      ctx.lineWidth = 2.7 * u;
+      // Right inner crescent arc
+      ctx.lineWidth = 3.4 * u;
       ctx.beginPath();
-      ctx.moveTo(sqX + 28 * u, sqY + 7 * u);
-      ctx.bezierCurveTo(sqX + 35 * u, sqY + 17 * u, sqX + 35 * u, sqY + 35 * u, sqX + 28 * u, sqY + 45 * u);
+      ctx.moveTo(sqX + 30.8 * u, sqY + 6.5 * u);
+      ctx.bezierCurveTo(sqX + 38.5 * u, sqY + 18 * u, sqX + 38.5 * u, sqY + 40 * u, sqX + 30.8 * u, sqY + 51.5 * u);
       ctx.stroke();
 
-      ctx.lineWidth = 2.6 * u;
+      // Right outer crescent arc
+      ctx.lineWidth = 3.2 * u;
       ctx.beginPath();
-      ctx.moveTo(sqX + 39 * u, sqY + 12 * u);
-      ctx.bezierCurveTo(sqX + 43 * u, sqY + 20 * u, sqX + 43 * u, sqY + 32 * u, sqX + 39 * u, sqY + 40 * u);
+      ctx.moveTo(sqX + 42.5 * u, sqY + 12.5 * u);
+      ctx.bezierCurveTo(sqX + 47.5 * u, sqY + 21.5 * u, sqX + 47.5 * u, sqY + 36.5 * u, sqX + 42.5 * u, sqY + 45.5 * u);
       ctx.stroke();
 
-      ctx.lineWidth = 2.3 * u;
+      // Horizontal arched equator line
+      ctx.lineWidth = 2.9 * u;
       ctx.beginPath();
-      ctx.moveTo(sqX + 10 * u, sqY + 26 * u);
-      ctx.quadraticCurveTo(sqX + 26 * u, sqY + 24.5 * u, sqX + 42 * u, sqY + 26 * u);
+      ctx.moveTo(sqX + 12.5 * u, sqY + 29.5 * u);
+      ctx.quadraticCurveTo(sqX + 29 * u, sqY + 27.2 * u, sqX + 45.5 * u, sqY + 29.5 * u);
       ctx.stroke();
 
-      ctx.fillStyle = '#2D2F33';
-      ctx.font = `700 ${Math.round(11.8 * scale)}px "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif`;
+      // Crisp dark gray "世联资管" text aligned with red square width
+      ctx.fillStyle = '#3A3D42';
+      ctx.font = `700 ${Math.round(13.2 * scale)}px "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('世联资管', cardX + panelW / 2, cardY + headerH - Math.round(6 * scale));
+      ctx.fillText('世联资管', cardX + panelW / 2, cardY + headerH - Math.round(5.5 * scale));
     }
 
-    // Header Title centered in the right coral-red section
+    // Header Title left-aligned to exact Image 2 indentation
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `700 ${Math.round(17.5 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
-    ctx.textAlign = 'center';
-    const titleX = cardX + panelW + (cardW - panelW) / 2;
+    ctx.textAlign = 'left';
+    const titleLeftX = cardX + panelW + Math.round(22 * scale);
     if (titleRaw.includes('（')) {
       const parts = titleRaw.split('（');
-      ctx.fillText(parts[0], titleX, cardY + headerH * 0.43);
-      ctx.fillText('（' + parts[1], titleX, cardY + headerH * 0.78);
+      ctx.fillText(parts[0], titleLeftX, cardY + headerH * 0.43);
+      ctx.fillText('（' + parts[1], titleLeftX, cardY + headerH * 0.79);
     } else {
-      ctx.fillText(titleRaw, titleX, cardY + headerH * 0.6);
+      ctx.fillText(titleRaw, titleLeftX, cardY + headerH * 0.6);
     }
     ctx.restore();
 
     // 2. Frosted White Body (600 Semi-Bold Typography, flush "备   注" justification)
     const bodyY = cardY + headerH;
     ctx.save();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.80)';
     ctx.fillRect(cardX, bodyY, cardW, bodyH);
 
     ctx.font = bodyFont;
     ctx.textAlign = 'left';
     let curY = bodyY + padY + Math.round(14.8 * scale);
 
-    ctx.fillStyle = '#141619';
+    ctx.fillStyle = '#16181C';
     ctx.fillText('拍摄时间：', cardX + padX, curY);
     timeLines.forEach((ln, idx) => {
       ctx.fillText(ln, cardX + padX + labelTotalW, curY + idx * lineH);
@@ -1410,46 +1438,65 @@
       curY += locLines.length * lineH;
     }
 
-    ctx.fillStyle = '#141619';
+    ctx.fillStyle = '#16181C';
     const zhuW = ctx.measureText('注').width;
     ctx.fillText('备', cardX + padX, curY);
     ctx.fillText('注', cardX + padX + fourCharW - zhuW, curY);
     ctx.fillText('：', cardX + padX + fourCharW, curY);
 
-    ctx.fillStyle = remarkRaw ? '#141619' : '#4B5563';
+    ctx.fillStyle = remarkRaw ? '#16181C' : '#4B5563';
     remarkLines.forEach((ln, idx) => {
       ctx.fillText(ln, cardX + padX + labelTotalW, curY + idx * lineH);
     });
     ctx.restore();
 
-    // 3. Coral-Red Footer (Bottom-Left & Bottom-Right Rounded Corners Matched to Top Corners)
+    // 3. Coral-Red Footer with Exact Extracted Transparency rgba(205, 86, 86, 0.72)
     const footerY = bodyY + bodyH;
     ctx.save();
     roundRect(ctx, cardX, footerY, cardW, footerH, { tl: 0, tr: 0, br: radius, bl: radius });
-    ctx.fillStyle = 'rgba(214, 98, 98, 0.90)';
+    ctx.fillStyle = coralRedFill;
     ctx.fill();
 
-    ctx.font = `600 ${Math.round(13 * scale)}px "PingFang SC", sans-serif`;
+    ctx.font = `700 ${Math.round(13.2 * scale)}px "PingFang SC", sans-serif`;
     const fTxtW = ctx.measureText(footerStr).width;
     const pillW = Math.round(54 * scale);
     const pillH = Math.round(17 * scale);
-    const totalFooterContentW = 16 * scale + fTxtW + 7 * scale + pillW;
+    const totalFooterContentW = 17 * scale + fTxtW + 7 * scale + pillW;
     const startX = cardX + (cardW - totalFooterContentW) / 2;
 
+    // Yellow scalloped badge + inner checkmark (Image 2)
+    const badgeCX = startX + 6.5 * scale;
+    const badgeCY = footerY + footerH / 2;
+    const badgeR = 6.2 * scale;
     ctx.fillStyle = '#FACC15';
     ctx.beginPath();
-    ctx.arc(startX + 6 * scale, footerY + footerH / 2, 5.4 * scale, 0, Math.PI * 2);
+    ctx.arc(badgeCX, badgeCY, badgeR, 0, Math.PI * 2);
     ctx.fill();
+
+    ctx.strokeStyle = '#C97A2B';
+    ctx.lineWidth = 1.6 * scale;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(badgeCX - 2.8 * scale, badgeCY + 0.2 * scale);
+    ctx.lineTo(badgeCX - 0.6 * scale, badgeCY + 2.4 * scale);
+    ctx.lineTo(badgeCX + 3.2 * scale, badgeCY - 2.2 * scale);
+    ctx.stroke();
 
     ctx.fillStyle = '#FFFFFF';
     ctx.textAlign = 'left';
-    const fTxtX = startX + 16 * scale;
+    const fTxtX = startX + 17 * scale;
     ctx.fillText(footerStr, fTxtX, footerY + footerH * 0.68);
 
     const pillX = fTxtX + fTxtW + 7 * scale;
     const pillY = footerY + (footerH - pillH) / 2;
-    ctx.fillStyle = 'rgba(255,255,255,0.24)';
-    ctx.fillRect(pillX, pillY, pillW, pillH);
+    roundRect(ctx, pillX, pillY, pillW, pillH, 2.2 * scale);
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+    ctx.lineWidth = Math.max(0.8, 0.8 * scale);
+    ctx.stroke();
+
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `600 ${Math.round(11.2 * scale)}px "PingFang SC", sans-serif`;
     ctx.fillText('团队专属', pillX + 4.5 * scale, pillY + pillH * 0.78);
@@ -1457,7 +1504,6 @@
 
     // ============================================================
     // 4. BOTTOM-RIGHT "今日水印相机 / 真实可验 / 防伪码"
-    //    (100% Solid Fill, Size, Color & Alignment Matched to Image 2)
     // ============================================================
     ctx.save();
     const rightX = outW - margin;
@@ -1472,14 +1518,12 @@
       ctx.shadowOffsetY = 1 * scale;
     };
 
-    // Measure Line 1 ("今日水印") to anchor exact left & right edges
     const titleFontSize = Math.round(24.0 * scale);
     ctx.font = `700 ${titleFontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "SimHei", sans-serif`;
     const brandTitle = '今日水印';
     const brandTitleW = ctx.measureText(brandTitle).width;
     const brandLeftX = rightX - brandTitleW;
 
-    // --- Line 3: Upright Clean Sans-Serif Bold "防伪 GB9Y1Y61H22ENG" ---
     const codeFontSize = Math.round(11.4 * scale);
     ctx.font = `700 ${codeFontSize}px "Roboto", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif`;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
@@ -1487,7 +1531,6 @@
     applySoftShadow();
     ctx.fillText(`防伪 ${state.antiFakeCode}`, rightX, bottomY);
 
-    // --- Line 2: Left "相机" (flush left with "今") + Right "[真实可验]" (flush right with "印") ---
     const tagText = '真实可验';
     const tagFontSize = Math.round(12.8 * scale);
     ctx.font = `700 ${tagFontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
@@ -1499,7 +1542,6 @@
     const tagBottomY = bottomY - Math.round(14.5 * scale);
     const tagY = tagBottomY - tagH;
 
-    // Translucent frosted white pill (45% opacity, 2.5px corner radius)
     ctx.save();
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
@@ -1508,13 +1550,11 @@
     ctx.fill();
     ctx.restore();
 
-    // Solid white bold text inside "[真实可验]"
     ctx.fillStyle = '#FFFFFF';
     ctx.textAlign = 'center';
     applySoftShadow();
     ctx.fillText(tagText, tagX + tagW / 2, tagY + tagH * 0.77);
 
-    // Left "相机": flush left with "今" (brandLeftX)
     const camFontSize = Math.round(14.8 * scale);
     ctx.font = `700 ${camFontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
@@ -1522,7 +1562,6 @@
     applySoftShadow();
     ctx.fillText('相机', brandLeftX, tagY + tagH * 0.79);
 
-    // --- Line 1: "今日水印" + Golden Dash (#F5C342) inside "今" ---
     const line1BaselineY = tagY - Math.round(4.8 * scale);
     ctx.font = `700 ${titleFontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "SimHei", sans-serif`;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.97)';
@@ -1530,7 +1569,6 @@
     applySoftShadow();
     ctx.fillText(brandTitle, brandLeftX, line1BaselineY);
 
-    // Golden short horizontal dash (#F5C342) inside "今"
     const jinCharW = ctx.measureText('今').width;
     const dashW = jinCharW * 0.26;
     const dashH = titleFontSize * 0.092;
