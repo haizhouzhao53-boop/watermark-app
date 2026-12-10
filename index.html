@@ -173,7 +173,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.16);
       font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
-    /* Extracted exact coral-red alpha from Image 3: rgba(205, 86, 86, 0.72) */
     .wm-header {
       background: rgba(205, 86, 86, 0.72);
       padding: 0;
@@ -189,7 +188,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 3px 2px 2px;
+      padding: 2px 1px 1px;
       overflow: hidden;
     }
     .wm-logo-box svg {
@@ -200,7 +199,6 @@
       height: 100%;
       object-fit: contain;
     }
-    /* Left-aligned two-line title matching Image 2 exact indentation */
     .wm-title-text {
       color: #FFFFFF;
       font-size: 13px;
@@ -215,7 +213,6 @@
       padding: 5px 8px 5px 16px;
     }
 
-    /* Body typography matched 100% to Image 2 (600 Semi-Bold #16181C) */
     .wm-body {
       background: rgba(255, 255, 255, 0.80);
       backdrop-filter: blur(3px);
@@ -254,7 +251,6 @@
       font-weight: 600;
     }
 
-    /* Footer with identical extracted coral-red alpha rgba(205, 86, 86, 0.72) */
     .wm-footer {
       background: rgba(205, 86, 86, 0.72);
       padding: 4px 8px;
@@ -282,7 +278,7 @@
     }
 
     /* ============================================================
-       Bottom-Right Anti-Counterfeit Badge
+       Bottom-Right Anti-Counterfeit Badge ("真实可验" = 黑色字体 + 白色半透明底块与阴影)
        ============================================================ */
     .anti-fake-anchor {
       position: absolute;
@@ -351,17 +347,19 @@
       letter-spacing: 0.3px;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
+    /* 黑色字体 + 白色半透明底块与阴影保留 */
     .af-verify-tag {
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.52);
       backdrop-filter: blur(2px);
-      color: #FFFFFF;
+      color: #111111;
       font-size: 9.8px;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.15;
       padding: 1.8px 4px;
       border-radius: 2px;
       letter-spacing: 0.3px;
-      text-shadow: 0 1px 1.8px rgba(0, 0, 0, 0.48);
+      text-shadow: 0 0.5px 1px rgba(255, 255, 255, 0.85);
+      box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.35);
     }
     .af-code {
       font-family: "Roboto", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -679,22 +677,24 @@
       <div class="wm-card" id="wmCard">
         <div class="wm-header">
           <div class="wm-logo-box" id="wmLogoBox">
-            <!-- 100% Pixel-Matched Shilian Asset Management Logo (Image 1) -->
-            <svg viewBox="0 0 100 100" width="52" height="52">
-              <!-- Subtle outer border on red square -->
-              <rect x="21" y="6" width="58" height="58" fill="#C93637" stroke="#A64B4B" stroke-width="0.8"/>
-              <!-- Left outer crescent arc -->
-              <path d="M 36.5 18.5 C 31.5 27.5, 31.5 42.5, 36.5 51.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-              <!-- Left inner crescent arc -->
-              <path d="M 48.2 12.5 C 40.5 24, 40.5 46, 48.2 57.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-              <!-- Right inner crescent arc -->
-              <path d="M 51.8 12.5 C 59.5 24, 59.5 46, 51.8 57.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-              <!-- Right outer crescent arc -->
-              <path d="M 63.5 18.5 C 68.5 27.5, 68.5 42.5, 63.5 51.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- 100% Pixel-Matched Shilian Asset Management Logo -->
+            <svg viewBox="0 0 100 100" width="54" height="54">
+              <!-- Subtle left thin hairline present in uploaded logo -->
+              <line x1="11" y1="14" x2="11" y2="75" stroke="#8C8E93" stroke-width="0.9"/>
+              <!-- Core Crimson-Red Square -->
+              <rect x="21" y="7" width="58" height="58" fill="#CA3637"/>
+              <!-- Left outer crescent arc (tapered ends) -->
+              <path d="M 37.2 18.5 Q 29.8 35.5 37.2 52.5 Q 33.8 35.5 37.2 18.5 Z" fill="#FFFFFF"/>
+              <!-- Left inner crescent arc (tapered ends) -->
+              <path d="M 48.6 12.2 Q 39.2 35.5 48.6 58.8 Q 44.2 35.5 48.6 12.2 Z" fill="#FFFFFF"/>
+              <!-- Right inner crescent arc (tapered ends) -->
+              <path d="M 51.4 12.2 Q 60.8 35.5 51.4 58.8 Q 55.8 35.5 51.4 12.2 Z" fill="#FFFFFF"/>
+              <!-- Right outer crescent arc (tapered ends) -->
+              <path d="M 62.8 18.5 Q 70.2 35.5 62.8 52.5 Q 66.2 35.5 62.8 18.5 Z" fill="#FFFFFF"/>
               <!-- Horizontal arched equator line -->
-              <path d="M 33.5 35.5 Q 50 33.2 66.5 35.5" fill="none" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round"/>
-              <!-- Crisp dark gray "世联资管" text aligned with square width -->
-              <text x="50" y="88" font-size="18.5" font-weight="700" fill="#3A3D42" text-anchor="middle" letter-spacing="1.2" font-family="PingFang SC, Microsoft YaHei, SimHei, sans-serif">世联资管</text>
+              <path d="M 33.2 36.2 Q 50 32.8 66.8 36.2 Q 50 35.4 33.2 36.2 Z" fill="#FFFFFF"/>
+              <!-- Crisp dark gray "世联资管" text aligned with red square width -->
+              <text x="50" y="88.5" font-size="18.6" font-weight="700" fill="#383B40" text-anchor="middle" letter-spacing="1.1" font-family="PingFang SC, Microsoft YaHei, SimHei, sans-serif">世联资管</text>
             </svg>
           </div>
           <div class="wm-title-text" id="dispTitle">
@@ -1281,7 +1281,7 @@
     ctx.restore();
 
     // ============================================================
-    // 1:1 PIXEL-EXTRACTED WATERMARK COMPOSITING (Images 1, 2, 3)
+    // 1:1 PIXEL-EXTRACTED WATERMARK COMPOSITING
     // ============================================================
     const scale = outW / 1024;
     const margin = Math.round(15 * scale);
@@ -1298,7 +1298,6 @@
     const titleRaw = document.getElementById('inputTitle').value.trim() || '珠光产业新空间（富山5.0）';
     const footerStr = document.getElementById('inputFooter').value.trim() || '富山工业城';
 
-    // Exact 600 Semi-Bold body typography from Image 2
     const bodyFontSize = Math.round(14.8 * scale);
     const bodyFont = `600 ${bodyFontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
     ctx.font = bodyFont;
@@ -1321,85 +1320,86 @@
     const cardY = outH - margin - totalCardH;
     const radius = Math.round(7.5 * scale);
 
-    // Extracted coral-red color & transparency from Image 3: rgba(205, 86, 86, 0.72)
     const coralRedFill = 'rgba(205, 86, 86, 0.72)';
 
-    // 1. Header: Solid White Logo Panel + Extracted Coral-Red Title Block
+    // 1. Header: Solid White Logo Panel + Coral-Red Title Block
     ctx.save();
     roundRect(ctx, cardX, cardY, cardW, headerH, { tl: radius, tr: radius, br: 0, bl: 0 });
     ctx.clip();
 
     const panelW = Math.round(73 * scale);
 
-    // Draw right coral-red background ONLY to the right of white logo panel so alpha doesn't stack on white
     ctx.fillStyle = coralRedFill;
     ctx.fillRect(cardX + panelW, cardY, cardW - panelW, headerH);
 
-    // Left 100% opaque pure white logo panel (Image 1)
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(cardX, cardY, panelW, headerH);
 
-    // Render 100% Pixel-Matched Shilian Asset Management Logo (Image 1)
+    // Render 100% Pixel-Matched Shilian Asset Management Logo
     if (state.customLogoImg) {
       ctx.drawImage(state.customLogoImg, cardX + 3 * scale, cardY + 3 * scale, panelW - 6 * scale, headerH - 6 * scale);
     } else {
-      const sqSize = Math.round(45 * scale);
+      // Subtle left thin hairline present in uploaded logo
+      ctx.strokeStyle = '#8C8E93';
+      ctx.lineWidth = Math.max(0.7, 0.65 * scale);
+      ctx.beginPath();
+      ctx.moveTo(cardX + 8 * scale, cardY + 10 * scale);
+      ctx.lineTo(cardX + 8 * scale, cardY + 55 * scale);
+      ctx.stroke();
+
+      const sqSize = Math.round(44 * scale);
       const sqX = cardX + (panelW - sqSize) / 2;
       const sqY = cardY + Math.round(5.5 * scale);
 
-      ctx.fillStyle = '#C93637';
+      ctx.fillStyle = '#CA3637';
       ctx.fillRect(sqX, sqY, sqSize, sqSize);
-      ctx.strokeStyle = 'rgba(166, 75, 75, 0.45)';
-      ctx.lineWidth = Math.max(0.8, 0.7 * scale);
-      ctx.strokeRect(sqX, sqY, sqSize, sqSize);
 
       const u = sqSize / 58;
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineCap = 'round';
+      ctx.fillStyle = '#FFFFFF';
 
-      // Left outer crescent arc
-      ctx.lineWidth = 3.2 * u;
+      // Left outer crescent arc (tapered ends)
       ctx.beginPath();
-      ctx.moveTo(sqX + 15.5 * u, sqY + 12.5 * u);
-      ctx.bezierCurveTo(sqX + 10.5 * u, sqY + 21.5 * u, sqX + 10.5 * u, sqY + 36.5 * u, sqX + 15.5 * u, sqY + 45.5 * u);
-      ctx.stroke();
+      ctx.moveTo(sqX + 16.2 * u, sqY + 11.5 * u);
+      ctx.quadraticCurveTo(sqX + 8.8 * u, sqY + 28.5 * u, sqX + 16.2 * u, sqY + 45.5 * u);
+      ctx.quadraticCurveTo(sqX + 12.8 * u, sqY + 28.5 * u, sqX + 16.2 * u, sqY + 11.5 * u);
+      ctx.fill();
 
-      // Left inner crescent arc
-      ctx.lineWidth = 3.4 * u;
+      // Left inner crescent arc (tapered ends)
       ctx.beginPath();
-      ctx.moveTo(sqX + 27.2 * u, sqY + 6.5 * u);
-      ctx.bezierCurveTo(sqX + 19.5 * u, sqY + 18 * u, sqX + 19.5 * u, sqY + 40 * u, sqX + 27.2 * u, sqY + 51.5 * u);
-      ctx.stroke();
+      ctx.moveTo(sqX + 27.6 * u, sqY + 5.2 * u);
+      ctx.quadraticCurveTo(sqX + 18.2 * u, sqY + 28.5 * u, sqX + 27.6 * u, sqY + 51.8 * u);
+      ctx.quadraticCurveTo(sqX + 23.2 * u, sqY + 28.5 * u, sqX + 27.6 * u, sqY + 5.2 * u);
+      ctx.fill();
 
-      // Right inner crescent arc
-      ctx.lineWidth = 3.4 * u;
+      // Right inner crescent arc (tapered ends)
       ctx.beginPath();
-      ctx.moveTo(sqX + 30.8 * u, sqY + 6.5 * u);
-      ctx.bezierCurveTo(sqX + 38.5 * u, sqY + 18 * u, sqX + 38.5 * u, sqY + 40 * u, sqX + 30.8 * u, sqY + 51.5 * u);
-      ctx.stroke();
+      ctx.moveTo(sqX + 30.4 * u, sqY + 5.2 * u);
+      ctx.quadraticCurveTo(sqX + 39.8 * u, sqY + 28.5 * u, sqX + 30.4 * u, sqY + 51.8 * u);
+      ctx.quadraticCurveTo(sqX + 34.8 * u, sqY + 28.5 * u, sqX + 30.4 * u, sqY + 5.2 * u);
+      ctx.fill();
 
-      // Right outer crescent arc
-      ctx.lineWidth = 3.2 * u;
+      // Right outer crescent arc (tapered ends)
       ctx.beginPath();
-      ctx.moveTo(sqX + 42.5 * u, sqY + 12.5 * u);
-      ctx.bezierCurveTo(sqX + 47.5 * u, sqY + 21.5 * u, sqX + 47.5 * u, sqY + 36.5 * u, sqX + 42.5 * u, sqY + 45.5 * u);
-      ctx.stroke();
+      ctx.moveTo(sqX + 41.8 * u, sqY + 11.5 * u);
+      ctx.quadraticCurveTo(sqX + 49.2 * u, sqY + 28.5 * u, sqX + 41.8 * u, sqY + 45.5 * u);
+      ctx.quadraticCurveTo(sqX + 45.2 * u, sqY + 28.5 * u, sqX + 41.8 * u, sqY + 11.5 * u);
+      ctx.fill();
 
       // Horizontal arched equator line
-      ctx.lineWidth = 2.9 * u;
       ctx.beginPath();
-      ctx.moveTo(sqX + 12.5 * u, sqY + 29.5 * u);
-      ctx.quadraticCurveTo(sqX + 29 * u, sqY + 27.2 * u, sqX + 45.5 * u, sqY + 29.5 * u);
-      ctx.stroke();
+      ctx.moveTo(sqX + 12.2 * u, sqY + 29.2 * u);
+      ctx.quadraticCurveTo(sqX + 29.0 * u, sqY + 25.8 * u, sqX + 45.8 * u, sqY + 29.2 * u);
+      ctx.quadraticCurveTo(sqX + 29.0 * u, sqY + 28.4 * u, sqX + 12.2 * u, sqY + 29.2 * u);
+      ctx.fill();
 
       // Crisp dark gray "世联资管" text aligned with red square width
-      ctx.fillStyle = '#3A3D42';
-      ctx.font = `700 ${Math.round(13.2 * scale)}px "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif`;
+      ctx.fillStyle = '#383B40';
+      ctx.font = `700 ${Math.round(13.4 * scale)}px "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('世联资管', cardX + panelW / 2, cardY + headerH - Math.round(5.5 * scale));
+      ctx.fillText('世联资管', cardX + panelW / 2, cardY + headerH - Math.round(5.2 * scale));
     }
 
-    // Header Title left-aligned to exact Image 2 indentation
+    // Header Title left-aligned
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `700 ${Math.round(17.5 * scale)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
     ctx.textAlign = 'left';
@@ -1413,7 +1413,7 @@
     }
     ctx.restore();
 
-    // 2. Frosted White Body (600 Semi-Bold Typography, flush "备   注" justification)
+    // 2. Frosted White Body
     const bodyY = cardY + headerH;
     ctx.save();
     ctx.fillStyle = 'rgba(255, 255, 255, 0.80)';
@@ -1450,7 +1450,7 @@
     });
     ctx.restore();
 
-    // 3. Coral-Red Footer with Exact Extracted Transparency rgba(205, 86, 86, 0.72)
+    // 3. Coral-Red Footer
     const footerY = bodyY + bodyH;
     ctx.save();
     roundRect(ctx, cardX, footerY, cardW, footerH, { tl: 0, tr: 0, br: radius, bl: radius });
@@ -1464,7 +1464,6 @@
     const totalFooterContentW = 17 * scale + fTxtW + 7 * scale + pillW;
     const startX = cardX + (cardW - totalFooterContentW) / 2;
 
-    // Yellow scalloped badge + inner checkmark (Image 2)
     const badgeCX = startX + 6.5 * scale;
     const badgeCY = footerY + footerH / 2;
     const badgeR = 6.2 * scale;
@@ -1503,7 +1502,7 @@
     ctx.restore();
 
     // ============================================================
-    // 4. BOTTOM-RIGHT "今日水印相机 / 真实可验 / 防伪码"
+    // 4. BOTTOM-RIGHT "今日水印相机 / 真实可验(黑字+白影) / 防伪码"
     // ============================================================
     ctx.save();
     const rightX = outW - margin;
@@ -1531,6 +1530,7 @@
     applySoftShadow();
     ctx.fillText(`防伪 ${state.antiFakeCode}`, rightX, bottomY);
 
+    // "真实可验" tag: White frosted background box + shadow preserved, text in Black (#111111)
     const tagText = '真实可验';
     const tagFontSize = Math.round(12.8 * scale);
     ctx.font = `700 ${tagFontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
@@ -1543,17 +1543,25 @@
     const tagY = tagBottomY - tagH;
 
     ctx.save();
-    ctx.shadowColor = 'transparent';
-    ctx.shadowBlur = 0;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+    ctx.shadowBlur = 2.5 * scale;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1 * scale;
     roundRect(ctx, tagX, tagY, tagW, tagH, 2.5 * scale);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.52)';
     ctx.fill();
     ctx.restore();
 
-    ctx.fillStyle = '#FFFFFF';
+    // Black text with subtle white glow shadow preserved
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
+    ctx.shadowBlur = 1.4 * scale;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0.5 * scale;
+    ctx.fillStyle = '#111111';
     ctx.textAlign = 'center';
-    applySoftShadow();
     ctx.fillText(tagText, tagX + tagW / 2, tagY + tagH * 0.77);
+    ctx.restore();
 
     const camFontSize = Math.round(14.8 * scale);
     ctx.font = `700 ${camFontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
